@@ -29,6 +29,8 @@ uv run pio run -e heltec_v4_repeater_observer
 uv run pio run -e heltec_v4_repeater_bridge_espnow
 uv run pio run -e heltec_v4_repeater_observer_espnow
 uv run pio run -e Xiao_S3_WIO_repeater_observer_mqtt_bridge
+uv run pio run -e DakeFPV_2_4G_Nano_Pro_repeater_observer_mqtt_bridge
+uv run pio run -e unified_esp32c3_lr1121_rx_repeater_observer_mqtt_bridge
 ```
 
 Flash a target:
@@ -123,6 +125,8 @@ Xiao_C6_repeater_observer
 Xiao_S3_LoRa2021F33-2G4_repeater_observer
 Xiao_S3_repeater_observer
 Xiao_S3_WIO_repeater_observer
+unified_esp32c3_lr1121_rx_repeater_observer
+DakeFPV_2_4G_Nano_Pro_repeater_observer
 ```
 
 ## Supported Bridge Boards

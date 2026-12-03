@@ -16,6 +16,8 @@ For normal first-time use:
 6. Use the panel for setup or troubleshooting.
 7. When finished, use `set web off` if the repeater needs maximum MQTT headroom.
 
+ExpressLRS receivers (DakeFPV 2.4G Nano Pro and generic unified ESP32-C3/LR1121) have no USB serial. Before home Wi-Fi is set, join the open setup network `EastMesh-Obs-XXXX` and open `https://192.168.4.1/`. See [ExpressLRS receivers](./observer.md#expresslrs-receivers-no-usb-serial).
+
 Most users only need the panel for first setup, occasional setting changes, and troubleshooting. Leave it enabled only when browser access is worth the extra memory use.
 
 ## What It Is

@@ -297,6 +297,13 @@ const char kWebPanelLoginHtml[] PROGMEM = R"HTML(
     <section class="card">
       <h1>Repeater Config</h1>
       <p>Use the repeater admin password to unlock the panel.</p>
+)HTML"
+#if defined(EASTMESH_SETUP_AP) && EASTMESH_SETUP_AP
+R"HTML(
+      <p>On ExpressLRS boards, join the open network <b>EastMesh-Obs-XXXX</b> and open <code>https://192.168.4.1/</code>. Default admin password is <code>password</code>.</p>
+)HTML"
+#endif
+R"HTML(
       <input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
       <button id="loginBtn">Unlock</button>
       <div id="status"></div>
