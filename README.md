@@ -58,7 +58,9 @@ The custom firmware flasher site is:
 
 ## ExpressLRS Receivers (First Flash)
 
-Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB serial. Flash EastMesh with ExpressLRS OTA using **application-only** `firmware.bin` (not `-merged.bin`):
+Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB serial. Flash EastMesh with ExpressLRS OTA using **application-only** `firmware.bin` (not `-merged.bin`).
+
+This edition’s ExpressLRS board support is ported from [f3sty/MeshCore](https://github.com/f3sty/MeshCore). Credits to f3sty and that project’s contributors.
 
 1. Power the module.
 2. Hold the user button for 5 seconds if the updater AP is not already up.
