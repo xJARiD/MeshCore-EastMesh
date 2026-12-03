@@ -77,6 +77,27 @@ Practical rule:
 - `.bin` = incremental update
 - `-merged.bin` = erase and clean flash
 
+## ExpressLRS Receivers (DakeFPV And Generic Unified)
+
+Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB socket. First install matches the f3sty MeshCore path: load the EastMesh **application-only** `firmware.bin` through the ExpressLRS OTA updater.
+
+Use:
+
+- `DakeFPV_2_4G_Nano_Pro_repeater_observer_mqtt_bridge-*.bin`
+- `unified_esp32c3_lr1121_rx_repeater_observer_mqtt_bridge-*.bin`
+
+Do **not** flash `-merged.bin` for the first install. That image is a full flash from `0x0` and does not match the ExpressLRS updater.
+
+1. Power the module. The live first-flash network is **ExpressLRS RX** (password `expresslrs`).
+2. Hold the user button for 5 seconds if the updater AP is not already up. The RGB LED changes for OTA mode.
+3. Join **ExpressLRS RX** and open http://10.0.0.1/
+4. Open the **Update** tab, choose the matching `firmware.bin`, and click Update.
+5. ExpressLRS warns about a target mismatch and often reports that OTA flash failed. That is expected. The board then reboots as MeshCore.
+
+This edition defaults to MeshCore radio **2483 MHz / 406.25 kHz / SF11 / CR4/5**, which is already the f3sty DakeFPV default. EastMesh's shared firmware base would otherwise start at 869.618 / 62.5 / SF8, so the preset is set explicitly on these targets only.
+
+After MeshCore is running, later updates use MeshCore Wi-Fi OTA: `start ota`, or hold the user button (GPIO9) for five seconds **after startup**. Join `MeshCore-OTA` and open http://192.168.4.1/update. Holding GPIO9 during reset enters the bootloader instead.
+
 ## Flashing Flow
 
 1. Select firmware.

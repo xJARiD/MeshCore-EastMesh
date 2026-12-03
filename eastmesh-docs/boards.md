@@ -62,6 +62,7 @@ If you are deciding between otherwise similar boards, these target-level setting
 | Ebyte_EoRa-S3            | default | 22 dBm cfg   | ADC batt  |           |
 | Generic_E22_sx1262       | default | 22 dBm cfg   | ADC batt  | RF switch |
 | Generic_E22_sx1268       | default | 22 dBm cfg   | ADC batt  | RF switch |
+| DakeFPV_2_4G_Nano_Pro    | 80 MHz  | 20 dBm cfg\* | none      | RGB LED, 1W PA, ELRS OTA |
 | Heltec_E213              | default | 22 dBm cfg   | ADC batt  |           |
 | Heltec_E290              | default | 22 dBm cfg   | ADC batt  |           |
 | heltec_rc32              | 160 MHz | 22 dBm cfg   | ADC batt  | RF switch |
@@ -104,6 +105,7 @@ If you are deciding between otherwise similar boards, these target-level setting
 | Xiao_S3                  | default | 22 dBm cfg   | ADC batt  | RF switch |
 | Xiao_S3_LoRa2021F33-2G4  | default | 22 dBm cfg   | ADC batt  | RF switch |
 | Xiao_S3_WIO              | default | 22 dBm cfg   | none      | RF switch |
+| unified_esp32c3_lr1121_rx | 80 MHz | 12 dBm cfg   | none      | RGB LED, ELRS OTA |
 
 \* These targets use a PA or RF front-end, so effective output can be much higher than the configured `LORA_TX_POWER`.
 
@@ -116,6 +118,7 @@ This table includes all observer targets currently defined in `variants/eastmesh
 | Ebyte_EoRa-S3            | ESP32S3 | 512 KB | 2 MB  | 4 MB  | SX1262 | OLED (SSD1306)  |     |     |
 | Generic_E22_sx1262       | ESP32   | 520 KB | No    | 4 MB  | SX1262 | None            |     |     |
 | Generic_E22_sx1268       | ESP32   | 520 KB | No    | 4 MB  | SX1268 | None            |     |     |
+| DakeFPV_2_4G_Nano_Pro    | ESP32C3 | 400 KB | No    | 4 MB  | LR1121 | RGB LED         |     |     |
 | Heltec_E213              | ESP32S3 | 512 KB | 8 MB  | 16 MB | SX1262 | E-paper (2.13") |     |     |
 | Heltec_E290              | ESP32S3 | 512 KB | 8 MB  | 16 MB | SX1262 | E-paper (2.9")  |     |     |
 | heltec_rc32              | ESP32S3 | 512 KB | 8 MB  | 16 MB | SX1262 | TFT (NV3001B)   | ✅   |     |
@@ -157,6 +160,7 @@ This table includes all observer targets currently defined in `variants/eastmesh
 | Xiao_S3                  | ESP32S3 | 512 KB | 8 MB  | 8 MB  | SX1262 | None            |     |     |
 | Xiao_S3_LoRa2021F33-2G4  | ESP32S3 | 512 KB | No    | 8 MB  | LR2021 | None            |     |     |
 | Xiao_S3_WIO              | ESP32S3 | 512 KB | No    | 8 MB  | SX1262 | None            | ✅  |     |
+| unified_esp32c3_lr1121_rx | ESP32C3 | 400 KB | No   | 4 MB  | LR1121 | RGB LED         |     |     |
 
 SD notes:
 

@@ -16,6 +16,8 @@ Everything on this page applies to all three. Every command is listed in the [CL
 
 After [flashing](./releases.md), connect to the serial console or the [web panel](./web-panel.md) and run:
 
+ExpressLRS receivers (generic unified ESP32-C3/LR1121 and DakeFPV 2.4G 1W Nano Pro) are first flashed through the ExpressLRS updater, not USB. See [ExpressLRS Receivers](./releases.md#expresslrs-receivers-dakefpv-and-generic-unified).
+
 ```text
 set wifi.ssid <your-ssid>
 set wifi.pwd <your-password>

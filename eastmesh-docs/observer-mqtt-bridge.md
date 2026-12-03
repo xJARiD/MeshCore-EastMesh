@@ -4,6 +4,8 @@ The `observer-eastmesh-bridge-mqtt` track (`*_repeater_observer_mqtt_bridge` bui
 
 These builds are full [observers](./observer.md), so everything on that page applies too. Every observer board has a `*_repeater_observer_mqtt_bridge` build. [Room servers](./room-server.md) can join the same bridge.
 
+Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro use ExpressLRS OTA for the first flash. See [ExpressLRS Receivers](./releases.md#expresslrs-receivers-dakefpv-and-generic-unified).
+
 Every command is listed in the [CLI Reference](./custom-cli.md#mqtt-bridge-settings-for-observer-mqtt-bridge-builds).
 
 ## Before You Deploy
