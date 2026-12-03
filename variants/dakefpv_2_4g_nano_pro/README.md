@@ -18,7 +18,8 @@ and [DakeFPV 1W overlay](https://github.com/ExpressLRS/targets/blob/master/targe
 
 ## Initial flash (ExpressLRS OTA)
 
-These modules ship with ExpressLRS. Flash MeshCore's **application-only**
+These modules ship with ExpressLRS and have no USB serial. The EastMesh
+image is the **setup-AP edition** only. Flash MeshCore's **application-only**
 `firmware.bin` (not `-merged.bin`) through the ExpressLRS web updater.
 The ExpressLRS partition layout is kept for this variant.
 
@@ -29,17 +30,15 @@ The ExpressLRS partition layout is kept for this variant.
 5. On the **Update** tab, select `firmware.bin` and click Update.
 6. ExpressLRS warns about a target mismatch and often reports that OTA
    flash failed. That is expected. The board then reboots as MeshCore.
+7. Join the open setup network `EastMesh-Obs-XXXX` (no Wi-Fi password)
+   and open https://192.168.4.1/. Accept the certificate warning and log
+   in with admin password `password`. Set `wifi.ssid`, `wifi.pwd`, and
+   `mqtt.iata` from the panel CLI.
+
+`XXXX` is the first four hex digits of the public key.
+`http://192.168.4.1/` redirects to HTTPS.
 
 ## After MeshCore is installed
-
-These modules have no USB serial. MeshCore opens an **open** setup network
-named `EastMesh-Obs-XXXX` (`XXXX` is the first four hex digits of the
-public key). There is no Wi-Fi password.
-
-1. Join `EastMesh-Obs-XXXX`.
-2. Open https://192.168.4.1/ (`http://192.168.4.1/` redirects).
-3. Accept the certificate warning and log in with admin password `password`.
-4. In the panel CLI, set `wifi.ssid`, `wifi.pwd`, and `mqtt.iata`.
 
 Later firmware updates: hold GPIO9 for five seconds **after startup**
 (holding it during reset enters the bootloader), or run `start ota` from

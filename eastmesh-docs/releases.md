@@ -79,7 +79,7 @@ Practical rule:
 
 ## ExpressLRS Receivers (DakeFPV And Generic Unified)
 
-Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB socket. First install matches the f3sty MeshCore path: load the EastMesh **application-only** `firmware.bin` through the ExpressLRS OTA updater.
+Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB socket. The **only** EastMesh image for these boards is the setup-AP edition (`EastMesh-Obs-XXXX` at https://192.168.4.1/). First install matches the f3sty MeshCore path: load the EastMesh **application-only** `firmware.bin` through the ExpressLRS OTA updater.
 
 Use:
 

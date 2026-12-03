@@ -22,7 +22,8 @@ after flash if the board's RF frontend is sub-GHz.
 
 ## Initial flash (ExpressLRS OTA)
 
-Use the **application-only** `firmware.bin`, not `-merged.bin`.
+The shipped image is the **setup-AP edition** only. Use the
+**application-only** `firmware.bin`, not `-merged.bin`.
 
 1. Power the module.
 2. Hold the user button for 5 seconds. The RGB LED changes for OTA mode.
@@ -31,12 +32,11 @@ Use the **application-only** `firmware.bin`, not `-merged.bin`.
 5. On the **Update** tab, select `firmware.bin` and click Update.
 6. ExpressLRS warns about a target mismatch and often reports that OTA
    flash failed. That is expected. The board then reboots as MeshCore.
+7. Join the open setup network `EastMesh-Obs-XXXX` (no Wi-Fi password)
+   and open https://192.168.4.1/. Log in with admin password `password`.
+   Set Wi-Fi and MQTT from the panel CLI.
 
 ## After MeshCore is installed
-
-Join the open network `EastMesh-Obs-XXXX` (no Wi-Fi password) and open
-https://192.168.4.1/. Log in with admin password `password`. Set Wi-Fi
-and MQTT from the panel CLI.
 
 Hold GPIO9 for five seconds **after startup**, or run `start ota`, to
 join `MeshCore-OTA` and open http://192.168.4.1/update for a later
