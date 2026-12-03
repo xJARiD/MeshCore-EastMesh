@@ -58,20 +58,16 @@ The custom firmware flasher site is:
 
 ## ExpressLRS Receivers (First Flash)
 
-Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB serial. The **only** EastMesh image for these boards is the setup-AP edition: after MeshCore boots it opens **EastMesh-Obs-XXXX** at https://192.168.4.1/. There is no first-flash image without that AP.
-
-First install is ExpressLRS OTA with the **application-only** `firmware.bin` (not `-merged.bin`):
+Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB serial. Flash EastMesh with ExpressLRS OTA using **application-only** `firmware.bin` (not `-merged.bin`):
 
 1. Power the module.
-2. Hold the user button for 5 seconds if the updater AP is not already up. The RGB LED changes for OTA mode.
+2. Hold the user button for 5 seconds if the updater AP is not already up.
 3. Join **ExpressLRS RX** (password `expresslrs`) and open http://10.0.0.1/
 4. On the **Update** tab, select `firmware.bin` and click Update.
 5. ExpressLRS warns about a target mismatch and often reports that OTA flash failed. That is expected. The board then reboots as MeshCore.
-6. Join the open setup network **EastMesh-Obs-XXXX** (no Wi-Fi password) and open https://192.168.4.1/. Accept the certificate warning and log in with admin password `password`.
+6. Join the open network **EastMesh-Obs-XXXX** (no Wi-Fi password) and open https://192.168.4.1/. Accept the certificate warning and log in with admin password `password`.
 
-`XXXX` is the first four hex digits of the node's public key. Set Wi-Fi and MQTT from the panel CLI. Later updates use MeshCore OTA (`start ota` or a 5-second GPIO9 hold after startup), not ExpressLRS RX.
-
-Full detail: [ExpressLRS Receivers](./eastmesh-docs/releases.md#expresslrs-receivers-dakefpv-and-generic-unified), plus the [DakeFPV](./variants/dakefpv_2_4g_nano_pro/README.md) and [unified ELRS](./variants/unified_esp32c3_lr1121_rx/README.md) board notes.
+`XXXX` is the first four hex digits of the node's public key. Set Wi-Fi and MQTT from the panel CLI.
 
 ## Install uv
 
