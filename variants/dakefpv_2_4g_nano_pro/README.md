@@ -32,9 +32,18 @@ The ExpressLRS partition layout is kept for this variant.
 
 ## After MeshCore is installed
 
-Hold GPIO9 for five seconds **after startup** (holding it during reset
-enters the bootloader), or run `start ota`. Join `MeshCore-OTA` and open
-http://192.168.4.1/update.
+These modules have no USB serial. MeshCore opens an **open** setup network
+named `EastMesh-Obs-XXXX` (`XXXX` is the first four hex digits of the
+public key). There is no Wi-Fi password.
+
+1. Join `EastMesh-Obs-XXXX`.
+2. Open https://192.168.4.1/ (`http://192.168.4.1/` redirects).
+3. Accept the certificate warning and log in with admin password `password`.
+4. In the panel CLI, set `wifi.ssid`, `wifi.pwd`, and `mqtt.iata`.
+
+Later firmware updates: hold GPIO9 for five seconds **after startup**
+(holding it during reset enters the bootloader), or run `start ota` from
+the panel. Join `MeshCore-OTA` and open http://192.168.4.1/update.
 
 ## Output power
 

@@ -96,7 +96,9 @@ Do **not** flash `-merged.bin` for the first install. That image is a full flash
 
 This edition defaults to MeshCore radio **2483 MHz / 406.25 kHz / SF11 / CR4/5**, which is already the f3sty DakeFPV default. EastMesh's shared firmware base would otherwise start at 869.618 / 62.5 / SF8, so the preset is set explicitly on these targets only.
 
-After MeshCore is running, later updates use MeshCore Wi-Fi OTA: `start ota`, or hold the user button (GPIO9) for five seconds **after startup**. Join `MeshCore-OTA` and open http://192.168.4.1/update. Holding GPIO9 during reset enters the bootloader instead.
+After MeshCore is running, these boards open an **open** setup network named `EastMesh-Obs-XXXX` (`XXXX` is the first four hex digits of the public key). There is no Wi-Fi password. Join it, open https://192.168.4.1/ (`http://192.168.4.1/` redirects), accept the certificate warning, and log in with admin password `password`. Set Wi-Fi and MQTT from the panel CLI. There is no USB serial on these modules.
+
+Later firmware updates use MeshCore Wi-Fi OTA: hold the user button (GPIO9) for five seconds **after startup**, or run `start ota` from the panel. Join `MeshCore-OTA` and open http://192.168.4.1/update. Holding GPIO9 during reset enters the bootloader instead.
 
 ## Flashing Flow
 

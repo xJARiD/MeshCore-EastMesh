@@ -16,8 +16,6 @@ Everything on this page applies to all three. Every command is listed in the [CL
 
 After [flashing](./releases.md), connect to the serial console or the [web panel](./web-panel.md) and run:
 
-ExpressLRS receivers (generic unified ESP32-C3/LR1121 and DakeFPV 2.4G 1W Nano Pro) are first flashed through the ExpressLRS updater, not USB. See [ExpressLRS Receivers](./releases.md#expresslrs-receivers-dakefpv-and-generic-unified).
-
 ```text
 set wifi.ssid <your-ssid>
 set wifi.pwd <your-password>
@@ -25,6 +23,20 @@ get wifi.status
 set mqtt.iata <code>
 get mqtt.status
 ```
+
+### ExpressLRS Receivers (No USB Serial)
+
+Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro have no USB serial. First flash is through the ExpressLRS updater. See [ExpressLRS Receivers](./releases.md#expresslrs-receivers-dakefpv-and-generic-unified).
+
+After MeshCore is running, these builds open an **open** setup network named `EastMesh-Obs-XXXX`, where `XXXX` is the first four hex digits of the node's public key. There is **no Wi-Fi password**.
+
+1. Join `EastMesh-Obs-XXXX`.
+2. Open https://192.168.4.1/ (`http://192.168.4.1/` redirects there).
+3. Accept the self-signed certificate warning.
+4. Log in with the repeater admin password (`password` until you change it).
+5. In the panel CLI, set Wi-Fi and MQTT as above.
+
+The setup AP closes once the node joins your Wi-Fi and the last setup client leaves. Later, open `https://<repeater-ip>/`. If you still see **Express LRS RX**, MeshCore is not running yet: flash `firmware.bin` through http://10.0.0.1/ again.
 
 Then, optionally:
 

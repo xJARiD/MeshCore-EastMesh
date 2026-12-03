@@ -21,8 +21,9 @@ public:
              const char* legacy_wifi_ssid = nullptr,
              const char* legacy_wifi_pwd = nullptr);
   void end();
-  // setup_ap_allowed: let the fallback setup AP come up (room server passes
-  // web.isWebEnabled(); observers leave it false so their behaviour is unchanged).
+  // setup_ap_allowed: let the fallback setup AP come up (room server and
+  // EASTMESH_SETUP_AP observers pass web.isWebEnabled(); other observers leave
+  // it false so their behaviour is unchanged).
   void loop(bool network_required, bool setup_ap_allowed = false);
 
   bool setWifiSSID(const char* ssid);

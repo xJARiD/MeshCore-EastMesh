@@ -61,6 +61,11 @@ Legacy dotted aliases are also accepted: `mqtt.eastmesh.au`, `mqtt.letsmesh.eu`,
 - `get wifi.powersaving`, `set wifi.powersaving none|min|max`
 - `wifi reconnect`: drop the association and rejoin after a full channel scan.
 
+On ExpressLRS observer builds (generic unified ESP32-C3/LR1121 and DakeFPV 2.4G Nano Pro):
+
+- `get wifi.ap`: the [setup AP](./observer.md#expresslrs-receivers-no-usb-serial): `ap:auto|off state:up|down ssid:<name>`, plus `ip:<ip> clients:<n>` while it's up.
+- `set wifi.ap on|off`: allow the setup AP (`on`, the default) or never open it (`off`).
+
 ### NTP Settings For Observers
 
 - `get ntp.server1|2|3`, `set ntp.server1|2|3 <host>`: setting a server restarts time sync.

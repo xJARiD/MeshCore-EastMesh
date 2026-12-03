@@ -4,9 +4,11 @@ EastMesh board support for generic unified ESP32-C3 / LR1121 ExpressLRS
 receivers, ported from [f3sty/MeshCore](https://github.com/f3sty/MeshCore)
 `v1.18.0-unified-rc2`.
 
-These boards are tiny, usually have no USB socket, and expose power plus
-serial RX/TX pads. First install uses the ExpressLRS OTA updater. After
-that, use MeshCore Wi-Fi OTA (`start ota` or a 5-second button hold).
+These boards are tiny and usually have no USB socket. First install uses
+the ExpressLRS OTA updater. After MeshCore is running, join the open
+setup network `EastMesh-Obs-XXXX` (no Wi-Fi password) and open
+https://192.168.4.1/ to reach the web panel. Later updates use MeshCore
+Wi-Fi OTA (`start ota` or a 5-second button hold after startup).
 
 ## Default radio
 
@@ -32,6 +34,10 @@ Use the **application-only** `firmware.bin`, not `-merged.bin`.
 
 ## After MeshCore is installed
 
-Hold GPIO9 for five seconds **after startup**, or run `start ota`.
-Join `MeshCore-OTA` and open http://192.168.4.1/update to upload a later
-`firmware.bin` for the same target.
+Join the open network `EastMesh-Obs-XXXX` (no Wi-Fi password) and open
+https://192.168.4.1/. Log in with admin password `password`. Set Wi-Fi
+and MQTT from the panel CLI.
+
+Hold GPIO9 for five seconds **after startup**, or run `start ota`, to
+join `MeshCore-OTA` and open http://192.168.4.1/update for a later
+`firmware.bin` of the same target.
