@@ -56,6 +56,21 @@ The custom firmware flasher site is:
 
 - <https://flasher.eastmesh.au/>
 
+## ExpressLRS Receivers (First Flash)
+
+Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB serial. Flash EastMesh with ExpressLRS OTA using **application-only** `firmware.bin` (not `-merged.bin`).
+
+This edition’s ExpressLRS board support is ported from [f3sty/MeshCore](https://github.com/f3sty/MeshCore). Credits to f3sty and that project’s contributors.
+
+1. Power the module.
+2. Hold the user button for 5 seconds if the updater AP is not already up.
+3. Join **ExpressLRS RX** (password `expresslrs`) and open http://10.0.0.1/
+4. On the **Update** tab, select `firmware.bin` and click Update.
+5. ExpressLRS warns about a target mismatch and often reports that OTA flash failed. That is expected. The board then reboots as MeshCore.
+6. Join the open network **EastMesh-Obs-XXXX** (no Wi-Fi password) and open https://192.168.4.1/. Accept the certificate warning and log in with admin password `password`.
+
+`XXXX` is the first four hex digits of the node's public key. Set Wi-Fi and MQTT from the panel CLI.
+
 ## Install uv
 
 This repo uses `uv` for Python tooling and runs PlatformIO through `uv run`.

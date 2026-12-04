@@ -1473,6 +1473,13 @@ void MyMesh::begin(FILESYSTEM *fs, ArchiveStorage* archive) {
   legacy_wifi_pwd = legacy_mqtt_prefs.legacy_wifi_pwd;
 #endif
   network.begin(_fs, legacy_wifi_powersave, legacy_wifi_ssid, legacy_wifi_pwd);
+#if defined(EASTMESH_SETUP_AP) && EASTMESH_SETUP_AP
+  {
+    char ap_ssid[24];
+    snprintf(ap_ssid, sizeof(ap_ssid), "EastMesh-Obs-%02X%02X", self_id.pub_key[0], self_id.pub_key[1]);
+    network.setSetupApSsid(ap_ssid);
+  }
+#endif
 #endif
 #if defined(ESP_PLATFORM) && WITH_WEB_PANEL
   board.setInhibitSleep(true);
@@ -2431,6 +2438,16 @@ void MyMesh::handleCommand(uint32_t sender_timestamp, char *command, char *reply
     network.formatWifiStatusReply(reply, 160);
   } else if (strcmp(command, "get wifi.ssid") == 0) {
     sprintf(reply, "> %s", network.getWifiSSID()[0] ? network.getWifiSSID() : "-");
+#if defined(EASTMESH_SETUP_AP) && EASTMESH_SETUP_AP
+  } else if (strcmp(command, "get wifi.ap") == 0) {
+    network.formatSetupApReply(reply, 160);
+  } else if (memcmp(command, "set wifi.ap ", 12) == 0) {
+    if (strcmp(&command[12], "on") == 0 || strcmp(&command[12], "off") == 0) {
+      strcpy(reply, network.setSetupApEnabled(command[13] == 'n') ? "OK" : "Err - save failed");
+    } else {
+      strcpy(reply, "Err - use on|off");
+    }
+#endif
   } else if (strcmp(command, "get wifi.powersaving") == 0) {
     sprintf(reply, "> %s", network.getWifiPowerSave());
   } else if (strcmp(command, "get ntp.server1") == 0) {
@@ -3140,13 +3157,17 @@ void MyMesh::loop() {
 
 #if defined(ESP_PLATFORM)
   bool network_required = false;
+  bool setup_ap_allowed = false;
 #if WITH_WEB_PANEL
   network_required = web.isWebEnabled();
+#if defined(EASTMESH_SETUP_AP) && EASTMESH_SETUP_AP
+  setup_ap_allowed = network_required;  // setup AP exists to reach the web panel
+#endif
 #endif
 #ifdef WITH_MQTT_UPLINK
   network_required = network_required || mqtt.isActive();
 #endif
-  network.loop(network_required);
+  network.loop(network_required, setup_ap_allowed);
 #if WITH_WEB_PANEL
   web.loop();
 #endif
