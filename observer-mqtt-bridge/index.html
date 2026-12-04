@@ -407,6 +407,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#expresslrs-first-flash-dakefpv-and-generic-unified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExpressLRS First Flash (DakeFPV And Generic Unified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#before-you-deploy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -755,6 +766,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#expresslrs-first-flash-dakefpv-and-generic-unified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExpressLRS First Flash (DakeFPV And Generic Unified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#before-you-deploy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -918,6 +940,17 @@
 <h1 id="observer-mqtt-bridge">Observer MQTT Bridge<a class="headerlink" href="#observer-mqtt-bridge" title="Permanent link">&para;</a></h1>
 <p>The <code>observer-eastmesh-bridge-mqtt</code> track (<code>*_repeater_observer_mqtt_bridge</code> builds) links meshes that radio can't reach. Each bridge node relays mesh packets through an <strong>MQTT broker you run</strong>, and the other bridge nodes put them back on their own LoRa.</p>
 <p>These builds are full <a href=".././observer/">observers</a>, so everything on that page applies too. Every observer board has a <code>*_repeater_observer_mqtt_bridge</code> build. <a href=".././room-server/">Room servers</a> can join the same bridge.</p>
+<h2 id="expresslrs-first-flash-dakefpv-and-generic-unified">ExpressLRS First Flash (DakeFPV And Generic Unified)<a class="headerlink" href="#expresslrs-first-flash-dakefpv-and-generic-unified" title="Permanent link">&para;</a></h2>
+<p>These boards have no USB serial, so their builds open a setup network for first-time configuration. First install is ExpressLRS OTA with <strong>application-only</strong> <code>firmware.bin</code> (not <code>-merged.bin</code>):</p>
+<ol>
+<li>Power the module.</li>
+<li>Hold the user button for 5 seconds if the updater AP is not already up. The RGB LED changes for OTA mode.</li>
+<li>Join <strong>ExpressLRS RX</strong> (password <code>expresslrs</code>) and open <a href="http://10.0.0.1/">http://10.0.0.1/</a></li>
+<li>On the <strong>Update</strong> tab, select <code>firmware.bin</code> and click Update.</li>
+<li>ExpressLRS warns about a target mismatch and often reports that OTA flash failed. That is expected. The board then reboots as MeshCore.</li>
+<li>Join the open setup network <strong>EastMesh-Obs-XXXX</strong> (no Wi-Fi password) and open <a href="https://192.168.4.1/">https://192.168.4.1/</a>. Accept the certificate warning and log in with admin password <code>password</code>.</li>
+</ol>
+<p>See <a href=".././releases/#expresslrs-receivers-dakefpv-and-generic-unified">ExpressLRS Receivers</a> for filenames and later MeshCore OTA.</p>
 <p>Every command is listed in the <a href=".././custom-cli/#mqtt-bridge-settings-for-observer-mqtt-bridge-builds">CLI Reference</a>.</p>
 <h2 id="before-you-deploy">Before You Deploy<a class="headerlink" href="#before-you-deploy" title="Permanent link">&para;</a></h2>
 <p>Bridges aren't for everyone. Most repeaters should stay plain repeaters or observers, and a bridge should be a deliberate choice.</p>

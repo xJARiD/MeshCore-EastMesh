@@ -812,7 +812,7 @@
 <ul>
 <li><code>observer-eastmesh</code> boards are for Wi-Fi repeaters that publish to MQTT.</li>
 <li><code>repeater-bridge-espnow</code> and <code>observer-eastmesh-bridge-espnow</code> boards are for local ESP-NOW bridge use between nearby repeaters on different MeshCore radio configs.</li>
-<li><code>observer-eastmesh-bridge-mqtt</code> and <code>room-server-eastmesh-bridge-mqtt</code> builds exist for every observer board in the tables below (except <code>Station_G2_logging</code> for room servers). They relay mesh packets through an MQTT broker you run.</li>
+<li><code>observer-eastmesh-bridge-espnow</code>, <code>observer-eastmesh-bridge-mqtt</code> and <code>room-server-eastmesh-bridge-mqtt</code> builds exist for every observer board in the tables below. The two logging boards, <code>Station_G2_logging</code> and <code>Station_G3_ESP32_logging</code>, have no room server build. The MQTT bridge tracks relay mesh packets through an MQTT broker you run.</li>
 </ul>
 <p>ESP-NOW bridge firmware is not MQTT-over-WAN or VPN bridging. Use it when two local repeaters need to exchange traffic across radio configs such as <code>Australia (Narrow)</code> and <code>Australia (Mid)</code>. Use an MQTT bridge track when the nodes are out of ESP-NOW range.</p>
 <h2 id="additional-signals">Additional Signals<a class="headerlink" href="#additional-signals" title="Permanent link">&para;</a></h2>
@@ -834,6 +834,13 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>DakeFPV_2_4G_Nano_Pro</td>
+<td>80 MHz</td>
+<td>20 dBm cfg*</td>
+<td>none</td>
+<td>RGB LED, 1W PA, ELRS OTA</td>
+</tr>
 <tr>
 <td>Ebyte_EoRa-S3</td>
 <td>default</td>
@@ -1080,6 +1087,20 @@
 <td>PA/FEM</td>
 </tr>
 <tr>
+<td>Station_G3_ESP32</td>
+<td>default</td>
+<td>7 dBm cfg*</td>
+<td>fixed/ext</td>
+<td>PA/FEM</td>
+</tr>
+<tr>
+<td>Station_G3_ESP32_logging</td>
+<td>default</td>
+<td>7 dBm cfg*</td>
+<td>fixed/ext</td>
+<td>PA/FEM</td>
+</tr>
+<tr>
 <td>T_Beam_S3_Supreme_SX1262</td>
 <td>default</td>
 <td>22 dBm cfg</td>
@@ -1113,6 +1134,20 @@
 <td>22 dBm cfg</td>
 <td>ADC batt</td>
 <td></td>
+</tr>
+<tr>
+<td>unified_esp32c3_lr1121_rx</td>
+<td>80 MHz</td>
+<td>12 dBm cfg</td>
+<td>none</td>
+<td>RGB LED, ELRS OTA</td>
+</tr>
+<tr>
+<td>Waveshare_S3_LR1121</td>
+<td>default</td>
+<td>22 dBm cfg</td>
+<td>none</td>
+<td>HP PA only</td>
 </tr>
 <tr>
 <td>WHY2025_badge</td>
@@ -1169,6 +1204,17 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>DakeFPV_2_4G_Nano_Pro</td>
+<td>ESP32C3</td>
+<td>400 KB</td>
+<td>No</td>
+<td>4 MB</td>
+<td>LR1121</td>
+<td>RGB LED</td>
+<td></td>
+<td></td>
+</tr>
 <tr>
 <td>Ebyte_EoRa-S3</td>
 <td>ESP32S3</td>
@@ -1445,6 +1491,17 @@
 <td></td>
 </tr>
 <tr>
+<td>LilyGo_TLora_V2_1_1_6</td>
+<td>ESP32</td>
+<td>520 KB</td>
+<td>No</td>
+<td>4 MB</td>
+<td>SX1276</td>
+<td>OLED (SSD1306)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
 <td>M5Stack_Unit_C6L</td>
 <td>ESP32C6</td>
 <td>512 KB</td>
@@ -1544,6 +1601,28 @@
 <td></td>
 </tr>
 <tr>
+<td>Station_G3_ESP32</td>
+<td>ESP32S3</td>
+<td>512 KB</td>
+<td>Yes</td>
+<td>16 MB</td>
+<td>SX1262</td>
+<td>OLED (SH1106)</td>
+<td>✅</td>
+<td></td>
+</tr>
+<tr>
+<td>Station_G3_ESP32_logging</td>
+<td>ESP32S3</td>
+<td>512 KB</td>
+<td>Yes</td>
+<td>16 MB</td>
+<td>SX1262</td>
+<td>OLED (SH1106)</td>
+<td>✅</td>
+<td></td>
+</tr>
+<tr>
 <td>T_Beam_S3_Supreme_SX1262</td>
 <td>ESP32S3</td>
 <td>512 KB</td>
@@ -1596,6 +1675,28 @@
 <td>SX1262</td>
 <td>E-paper (GxEPD)</td>
 <td>✅</td>
+<td></td>
+</tr>
+<tr>
+<td>unified_esp32c3_lr1121_rx</td>
+<td>ESP32C3</td>
+<td>400 KB</td>
+<td>No</td>
+<td>4 MB</td>
+<td>LR1121</td>
+<td>RGB LED</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Waveshare_S3_LR1121</td>
+<td>ESP32S3</td>
+<td>512 KB</td>
+<td>2 MB</td>
+<td>4 MB</td>
+<td>LR1121</td>
+<td>None</td>
+<td></td>
 <td></td>
 </tr>
 <tr>

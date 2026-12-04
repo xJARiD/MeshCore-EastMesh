@@ -388,6 +388,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expresslrs-receivers-no-usb-serial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExpressLRS Receivers (No USB Serial)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -780,6 +797,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expresslrs-receivers-no-usb-serial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExpressLRS Receivers (No USB Serial)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -987,6 +1021,19 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>set mqtt.iata &lt;code&gt;
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>get mqtt.status
 </span></code></pre></div>
+<h3 id="expresslrs-receivers-no-usb-serial">ExpressLRS Receivers (No USB Serial)<a class="headerlink" href="#expresslrs-receivers-no-usb-serial" title="Permanent link">&para;</a></h3>
+<p>Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro have no USB serial, so every observer build for them (Observer, ESP-NOW and MQTT bridge) opens a setup network for first-time configuration. First flash is ExpressLRS OTA with <strong>application-only</strong> <code>firmware.bin</code> (not <code>-merged.bin</code>). See <a href=".././releases/#expresslrs-receivers-dakefpv-and-generic-unified">ExpressLRS Receivers</a>.</p>
+<ol>
+<li>Power the module. Join <strong>ExpressLRS RX</strong> (password <code>expresslrs</code>) and open <a href="http://10.0.0.1/">http://10.0.0.1/</a></li>
+<li>On the <strong>Update</strong> tab, select <code>firmware.bin</code> and click Update.</li>
+<li>ExpressLRS warns about a target mismatch and often reports that OTA flash failed. That is expected. The board then reboots as MeshCore.</li>
+<li>Join the open setup network <code>EastMesh-Obs-XXXX</code> (no Wi-Fi password). <code>XXXX</code> is the first four hex digits of the public key.</li>
+<li>Open <a href="https://192.168.4.1/">https://192.168.4.1/</a> (<code>http://192.168.4.1/</code> redirects there).</li>
+<li>Accept the self-signed certificate warning.</li>
+<li>Log in with the repeater admin password (<code>password</code> until you change it).</li>
+<li>In the panel CLI, set Wi-Fi and MQTT as above.</li>
+</ol>
+<p>The setup AP closes once the node joins your Wi-Fi and the last setup client leaves. Later, open <code>https://&lt;repeater-ip&gt;/</code>. If you still see <strong>Express LRS RX</strong>, MeshCore is not running yet: flash <code>firmware.bin</code> through <a href="http://10.0.0.1/">http://10.0.0.1/</a> again.</p>
 <p>Then, optionally:</p>
 <ul>
 <li><code>set mqtt.owner &lt;your-companion-public-key&gt;</code> and <code>set mqtt.email &lt;email&gt;</code>, so the broker can associate the observer with you</li>

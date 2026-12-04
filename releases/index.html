@@ -397,6 +397,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#expresslrs-receivers-dakefpv-and-generic-unified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExpressLRS Receivers (DakeFPV And Generic Unified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#flashing-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -855,6 +866,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#expresslrs-receivers-dakefpv-and-generic-unified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExpressLRS Receivers (DakeFPV And Generic Unified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#flashing-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1122,6 +1144,27 @@
 <li><code>.bin</code> = incremental update</li>
 <li><code>-merged.bin</code> = erase and clean flash</li>
 </ul>
+<h2 id="expresslrs-receivers-dakefpv-and-generic-unified">ExpressLRS Receivers (DakeFPV And Generic Unified)<a class="headerlink" href="#expresslrs-receivers-dakefpv-and-generic-unified" title="Permanent link">&para;</a></h2>
+<p>Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB socket. Every EastMesh build for these boards opens a setup network at <a href="https://192.168.4.1/">https://192.168.4.1/</a> so you can configure it without serial: <code>EastMesh-Obs-XXXX</code> on observer builds, <code>EastMesh-Room-XXXX</code> on room server builds. First install matches the f3sty MeshCore path: load the EastMesh <strong>application-only</strong> <code>firmware.bin</code> through the ExpressLRS OTA updater.</p>
+<p>Pick the track you want, the same as any other board:</p>
+<ul>
+<li><code>&lt;board&gt;_repeater_observer-*.bin</code> (Observer)</li>
+<li><code>&lt;board&gt;_repeater_observer_espnow-*.bin</code> (Observer ESP-NOW)</li>
+<li><code>&lt;board&gt;_repeater_observer_mqtt_bridge-*.bin</code> (Observer MQTT bridge)</li>
+<li><code>&lt;board&gt;_room_server_mqtt_bridge-*.bin</code> (Room Server MQTT bridge)</li>
+</ul>
+<p>where <code>&lt;board&gt;</code> is <code>DakeFPV_2_4G_Nano_Pro</code> or <code>unified_esp32c3_lr1121_rx</code>.</p>
+<p>Do <strong>not</strong> flash <code>-merged.bin</code> for the first install. That image is a full flash from <code>0x0</code> and does not match the ExpressLRS updater.</p>
+<ol>
+<li>Power the module. The live first-flash network is <strong>ExpressLRS RX</strong> (password <code>expresslrs</code>).</li>
+<li>Hold the user button for 5 seconds if the updater AP is not already up. The RGB LED changes for OTA mode.</li>
+<li>Join <strong>ExpressLRS RX</strong> and open <a href="http://10.0.0.1/">http://10.0.0.1/</a></li>
+<li>Open the <strong>Update</strong> tab, choose the matching <code>firmware.bin</code>, and click Update.</li>
+<li>ExpressLRS warns about a target mismatch and often reports that OTA flash failed. That is expected. The board then reboots as MeshCore.</li>
+</ol>
+<p>This edition defaults to MeshCore radio <strong>2483 MHz / 406.25 kHz / SF11 / CR&#8536;</strong>, which is already the f3sty DakeFPV default. EastMesh's shared firmware base would otherwise start at 869.618 / 62.5 / SF8, so the preset is set explicitly on these targets only.</p>
+<p>After MeshCore is running, these boards open an <strong>open</strong> setup network named <code>EastMesh-Obs-XXXX</code>, or <code>EastMesh-Room-XXXX</code> on room server builds (<code>XXXX</code> is the first four hex digits of the public key). There is no Wi-Fi password. Join it, open <a href="https://192.168.4.1/">https://192.168.4.1/</a> (<code>http://192.168.4.1/</code> redirects), accept the certificate warning, and log in with admin password <code>password</code>. Set Wi-Fi and MQTT from the panel CLI. There is no USB serial on these modules.</p>
+<p>Later firmware updates use MeshCore Wi-Fi OTA: hold the user button (GPIO9) for five seconds <strong>after startup</strong>, or run <code>start ota</code> from the panel. Join <code>MeshCore-OTA</code> and open <a href="http://192.168.4.1/update">http://192.168.4.1/update</a>. Holding GPIO9 during reset enters the bootloader instead.</p>
 <h2 id="flashing-flow">Flashing Flow<a class="headerlink" href="#flashing-flow" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Select firmware.</li>

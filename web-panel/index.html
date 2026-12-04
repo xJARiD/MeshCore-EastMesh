@@ -1605,6 +1605,7 @@
 <li>Use the panel for setup or troubleshooting.</li>
 <li>When finished, use <code>set web off</code> if the repeater needs maximum MQTT headroom.</li>
 </ol>
+<p>ExpressLRS receivers (DakeFPV 2.4G Nano Pro and generic unified ESP32-C3/LR1121) have no USB serial. Before home Wi-Fi is set, join the open setup network <code>EastMesh-Obs-XXXX</code> and open <code>https://192.168.4.1/</code>. See <a href=".././observer/#expresslrs-receivers-no-usb-serial">ExpressLRS receivers</a>.</p>
 <p>Most users only need the panel for first setup, occasional setting changes, and troubleshooting. Leave it enabled only when browser access is worth the extra memory use.</p>
 <h2 id="what-it-is">What It Is<a class="headerlink" href="#what-it-is" title="Permanent link">&para;</a></h2>
 <p>The repeater web panel is a local HTTPS configuration page served directly by the repeater over Wi-Fi.</p>
@@ -1755,6 +1756,7 @@
 <li>Latitude</li>
 <li>Longitude</li>
 <li>Guest Password</li>
+<li>Read-only Password</li>
 <li>Private Key</li>
 <li>Advert Interval</li>
 <li>Flood Interval</li>
@@ -1768,6 +1770,7 @@
 <li>changing the private key requires a reboot to apply</li>
 <li>the refresh buttons load the current value from the repeater</li>
 <li>the save buttons send the matching CLI command immediately</li>
+<li><code>Read-only Password</code> (<code>set ro.password</code>) lets clients log in with read-only access; saving it blank disables read-only logins. The admin, guest and read-only passwords must all differ, and the repeater rejects a save that would duplicate one</li>
 </ul>
 <h2 id="radio-settings-and-regions">Radio Settings And Regions<a class="headerlink" href="#radio-settings-and-regions" title="Permanent link">&para;</a></h2>
 <p>The <code>Radio Settings</code> section includes the community radio preset selector, path hash mode, and a <code>Region (Australia)</code> dropdown derived from the state groups used by the MQTT IATA selector. The dropdown is preselected only when the repeater already has a matching allowed <code>au-STATE</code> region. Pressing the region <code>Save</code> button creates and allows the base <code>au</code> region plus the selected state region, then persists the region map with <code>region save</code>.</p>

@@ -1201,6 +1201,11 @@
 <li><code>get wifi.powersaving</code>, <code>set wifi.powersaving none|min|max</code></li>
 <li><code>wifi reconnect</code>: drop the association and rejoin after a full channel scan.</li>
 </ul>
+<p>On ExpressLRS observer builds (generic unified ESP32-C3/LR1121 and DakeFPV 2.4G Nano Pro):</p>
+<ul>
+<li><code>get wifi.ap</code>: the <a href=".././observer/#expresslrs-receivers-no-usb-serial">setup AP</a>: <code>ap:auto|off state:up|down ssid:&lt;name&gt;</code>, plus <code>ip:&lt;ip&gt; clients:&lt;n&gt;</code> while it's up.</li>
+<li><code>set wifi.ap on|off</code>: allow the setup AP (<code>on</code>, the default) or never open it (<code>off</code>).</li>
+</ul>
 <h3 id="ntp-settings-for-observers">NTP Settings For Observers<a class="headerlink" href="#ntp-settings-for-observers" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>get ntp.server1|2|3</code>, <code>set ntp.server1|2|3 &lt;host&gt;</code>: setting a server restarts time sync.</li>
