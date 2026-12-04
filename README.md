@@ -67,7 +67,7 @@ This edition’s ExpressLRS board support is ported from [f3sty/MeshCore](https:
 3. Join **ExpressLRS RX** (password `expresslrs`) and open http://10.0.0.1/
 4. On the **Update** tab, select `firmware.bin` and click Update.
 5. ExpressLRS warns about a target mismatch and often reports that OTA flash failed. That is expected. The board then reboots as MeshCore.
-6. Join the open network **EastMesh-Obs-XXXX** (no Wi-Fi password) and open https://192.168.4.1/. Accept the certificate warning and log in with admin password `password`.
+6. Join the open network **EastMesh-Obs-XXXX** (**EastMesh-Room-XXXX** on room server builds; no Wi-Fi password) and open https://192.168.4.1/. Accept the certificate warning and log in with admin password `password`.
 
 `XXXX` is the first four hex digits of the node's public key. Set Wi-Fi and MQTT from the panel CLI.
 

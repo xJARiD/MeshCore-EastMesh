@@ -6,7 +6,7 @@ These builds are full [observers](./observer.md), so everything on that page app
 
 ## ExpressLRS First Flash (DakeFPV And Generic Unified)
 
-These boards have no USB serial. The shipped image is the **setup-AP edition** only. First install is ExpressLRS OTA with **application-only** `firmware.bin` (not `-merged.bin`):
+These boards have no USB serial, so their builds open a setup network for first-time configuration. First install is ExpressLRS OTA with **application-only** `firmware.bin` (not `-merged.bin`):
 
 1. Power the module.
 2. Hold the user button for 5 seconds if the updater AP is not already up. The RGB LED changes for OTA mode.

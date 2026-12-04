@@ -26,7 +26,7 @@ get mqtt.status
 
 ### ExpressLRS Receivers (No USB Serial)
 
-Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro have no USB serial. The shipped image is the **setup-AP edition** only. First flash is ExpressLRS OTA with **application-only** `firmware.bin` (not `-merged.bin`). See [ExpressLRS Receivers](./releases.md#expresslrs-receivers-dakefpv-and-generic-unified).
+Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro have no USB serial, so every observer build for them (Observer, ESP-NOW and MQTT bridge) opens a setup network for first-time configuration. First flash is ExpressLRS OTA with **application-only** `firmware.bin` (not `-merged.bin`). See [ExpressLRS Receivers](./releases.md#expresslrs-receivers-dakefpv-and-generic-unified).
 
 1. Power the module. Join **ExpressLRS RX** (password `expresslrs`) and open http://10.0.0.1/
 2. On the **Update** tab, select `firmware.bin` and click Update.

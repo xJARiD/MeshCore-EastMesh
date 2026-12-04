@@ -44,7 +44,7 @@ The tables below are built from the repo's PlatformIO board metadata and variant
 
 - `observer-eastmesh` boards are for Wi-Fi repeaters that publish to MQTT.
 - `repeater-bridge-espnow` and `observer-eastmesh-bridge-espnow` boards are for local ESP-NOW bridge use between nearby repeaters on different MeshCore radio configs.
-- `observer-eastmesh-bridge-mqtt` and `room-server-eastmesh-bridge-mqtt` builds exist for every observer board in the tables below (except `Station_G2_logging` for room servers). They relay mesh packets through an MQTT broker you run.
+- `observer-eastmesh-bridge-espnow`, `observer-eastmesh-bridge-mqtt` and `room-server-eastmesh-bridge-mqtt` builds exist for every observer board in the tables below. The two logging boards, `Station_G2_logging` and `Station_G3_ESP32_logging`, have no room server build. The MQTT bridge tracks relay mesh packets through an MQTT broker you run.
 
 ESP-NOW bridge firmware is not MQTT-over-WAN or VPN bridging. Use it when two local repeaters need to exchange traffic across radio configs such as `Australia (Narrow)` and `Australia (Mid)`. Use an MQTT bridge track when the nodes are out of ESP-NOW range.
 
@@ -59,10 +59,10 @@ If you are deciding between otherwise similar boards, these target-level setting
 
 | Target                   | CPU cfg | TX cfg       | Power     | Extras    |
 | ------------------------ | ------- | ------------ | --------- | --------- |
+| DakeFPV_2_4G_Nano_Pro    | 80 MHz  | 20 dBm cfg\* | none      | RGB LED, 1W PA, ELRS OTA |
 | Ebyte_EoRa-S3            | default | 22 dBm cfg   | ADC batt  |           |
 | Generic_E22_sx1262       | default | 22 dBm cfg   | ADC batt  | RF switch |
 | Generic_E22_sx1268       | default | 22 dBm cfg   | ADC batt  | RF switch |
-| DakeFPV_2_4G_Nano_Pro    | 80 MHz  | 20 dBm cfg\* | none      | RGB LED, 1W PA, ELRS OTA |
 | Heltec_E213              | default | 22 dBm cfg   | ADC batt  |           |
 | Heltec_E290              | default | 22 dBm cfg   | ADC batt  |           |
 | heltec_rc32              | 160 MHz | 22 dBm cfg   | ADC batt  | RF switch |
@@ -95,17 +95,20 @@ If you are deciding between otherwise similar boards, these target-level setting
 | RAK_3112                 | 80 MHz  | 22 dBm cfg   | ADC batt  |           |
 | Station_G2               | default | 7 dBm cfg\*  | fixed/ext | PA/FEM    |
 | Station_G2_logging       | default | 7 dBm cfg\*  | fixed/ext | PA/FEM    |
+| Station_G3_ESP32         | default | 7 dBm cfg\*  | fixed/ext | PA/FEM    |
+| Station_G3_ESP32_logging | default | 7 dBm cfg\*  | fixed/ext | PA/FEM    |
 | T_Beam_S3_Supreme_SX1262 | default | 22 dBm cfg   | PMU       | BME280    |
 | Tbeam_SX1262             | default | 22 dBm cfg   | PMU       |           |
 | Tbeam_SX1276             | default | 20 dBm cfg   | PMU       |           |
 | ThinkNode_M2             | default | 22 dBm cfg   | ADC batt  |           |
 | ThinkNode_M5             | default | 22 dBm cfg   | ADC batt  |           |
+| unified_esp32c3_lr1121_rx | 80 MHz | 12 dBm cfg   | none      | RGB LED, ELRS OTA |
+| Waveshare_S3_LR1121      | default | 22 dBm cfg   | none      | HP PA only |
 | WHY2025_badge            | default | 22 dBm cfg   | none      |           |
 | Xiao_C6                  | default | 22 dBm cfg   | none      | RF switch |
 | Xiao_S3                  | default | 22 dBm cfg   | ADC batt  | RF switch |
 | Xiao_S3_LoRa2021F33-2G4  | default | 22 dBm cfg   | ADC batt  | RF switch |
 | Xiao_S3_WIO              | default | 22 dBm cfg   | none      | RF switch |
-| unified_esp32c3_lr1121_rx | 80 MHz | 12 dBm cfg   | none      | RGB LED, ELRS OTA |
 
 \* These targets use a PA or RF front-end, so effective output can be much higher than the configured `LORA_TX_POWER`.
 
@@ -115,10 +118,10 @@ This table includes all observer targets currently defined in `variants/eastmesh
 
 | Target                   | MCU     | RAM    | PSRAM | Flash | LoRa   | Display         | GPS | SD  |
 | ------------------------ | ------- | ------ | ----- | ----- | ------ | --------------- | --- | --- |
+| DakeFPV_2_4G_Nano_Pro    | ESP32C3 | 400 KB | No    | 4 MB  | LR1121 | RGB LED         |     |     |
 | Ebyte_EoRa-S3            | ESP32S3 | 512 KB | 2 MB  | 4 MB  | SX1262 | OLED (SSD1306)  |     |     |
 | Generic_E22_sx1262       | ESP32   | 520 KB | No    | 4 MB  | SX1262 | None            |     |     |
 | Generic_E22_sx1268       | ESP32   | 520 KB | No    | 4 MB  | SX1268 | None            |     |     |
-| DakeFPV_2_4G_Nano_Pro    | ESP32C3 | 400 KB | No    | 4 MB  | LR1121 | RGB LED         |     |     |
 | Heltec_E213              | ESP32S3 | 512 KB | 8 MB  | 16 MB | SX1262 | E-paper (2.13") |     |     |
 | Heltec_E290              | ESP32S3 | 512 KB | 8 MB  | 16 MB | SX1262 | E-paper (2.9")  |     |     |
 | heltec_rc32              | ESP32S3 | 512 KB | 8 MB  | 16 MB | SX1262 | TFT (NV3001B)   | ✅   |     |
@@ -141,6 +144,7 @@ This table includes all observer targets currently defined in `variants/eastmesh
 | LilyGo_TDeck             | ESP32S3 | 512 KB | No    | 16 MB | SX1262 | TFT (ST7789)    | ✅  | 🧪  |
 | LilyGo_TETH_Elite_sx1262 | ESP32S3 | 512 KB | 8 MB  | 16 MB | SX1262 | None            |     |     |
 | LilyGo_Tlora_C6          | ESP32C6 | 512 KB | No    | 4 MB  | SX1262 | None            |     |     |
+| LilyGo_TLora_V2_1_1_6    | ESP32   | 520 KB | No    | 4 MB  | SX1276 | OLED (SSD1306)  |     |     |
 | M5Stack_Unit_C6L         | ESP32C6 | 512 KB | No    | 4 MB  | SX1262 | None            | ✅  |     |
 | Meshadventurer_sx1262    | ESP32   | 520 KB | No    | 4 MB  | SX1262 | OLED (SSD1306)  | ✅  |     |
 | Meshadventurer_sx1268    | ESP32   | 520 KB | No    | 4 MB  | SX1268 | OLED (SSD1306)  | ✅  |     |
@@ -150,17 +154,20 @@ This table includes all observer targets currently defined in `variants/eastmesh
 | RAK_3112                 | ESP32S3 | 512 KB | No    | 8 MB  | SX1262 | None            | ✅  |     |
 | Station_G2               | ESP32S3 | 512 KB | 8 MB  | 16 MB | SX1262 | OLED (SH1106)   | ✅  |     |
 | Station_G2_logging       | ESP32S3 | 512 KB | 8 MB  | 16 MB | SX1262 | OLED (SH1106)   | ✅  |     |
+| Station_G3_ESP32         | ESP32S3 | 512 KB | Yes   | 16 MB | SX1262 | OLED (SH1106)   | ✅  |     |
+| Station_G3_ESP32_logging | ESP32S3 | 512 KB | Yes   | 16 MB | SX1262 | OLED (SH1106)   | ✅  |     |
 | T_Beam_S3_Supreme_SX1262 | ESP32S3 | 512 KB | 8 MB  | 8 MB  | SX1262 | OLED (SH1106)   | ✅  | ✅  |
 | Tbeam_SX1262             | ESP32   | 520 KB | No    | 4 MB  | SX1262 | OLED (SSD1306)  | ✅  |     |
 | Tbeam_SX1276             | ESP32   | 520 KB | No    | 4 MB  | SX1276 | OLED (SSD1306)  | ✅  |     |
 | ThinkNode_M2             | ESP32S3 | 512 KB | No    | 4 MB  | SX1262 | OLED (SH1106)   |     |     |
 | ThinkNode_M5             | ESP32S3 | 512 KB | No    | 4 MB  | SX1262 | E-paper (GxEPD) | ✅  |     |
+| unified_esp32c3_lr1121_rx | ESP32C3 | 400 KB | No   | 4 MB  | LR1121 | RGB LED         |     |     |
+| Waveshare_S3_LR1121      | ESP32S3 | 512 KB | 2 MB  | 4 MB  | LR1121 | None            |     |     |
 | WHY2025_badge            | ESP32C6 | 512 KB | No    | 4 MB  | SX1262 | None            |     |     |
 | Xiao_C6                  | ESP32C6 | 512 KB | No    | 4 MB  | SX1262 | None            |     |     |
 | Xiao_S3                  | ESP32S3 | 512 KB | 8 MB  | 8 MB  | SX1262 | None            |     |     |
 | Xiao_S3_LoRa2021F33-2G4  | ESP32S3 | 512 KB | No    | 8 MB  | LR2021 | None            |     |     |
 | Xiao_S3_WIO              | ESP32S3 | 512 KB | No    | 8 MB  | SX1262 | None            | ✅  |     |
-| unified_esp32c3_lr1121_rx | ESP32C3 | 400 KB | No   | 4 MB  | LR1121 | RGB LED         |     |     |
 
 SD notes:
 
