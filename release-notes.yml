@@ -557,6 +557,24 @@ releases:
         text: "Added dedicated Observer, Observer MQTT Bridge and Room Server guides. Custom CLI is now a shorter CLI Reference that links to them, and now lists `bridge.type`, `bridge.source` and `bridge.delay`."
     breaking_changes: []
 
+  - track: observer-eastmesh
+    version: "2026.12.0"
+    tag: "observer-eastmesh-v2026.12.0"
+    date: "2026-12-04"
+    previous_version: "2026.11.2"
+    summary: "Updates to upstream MeshCore v1.19.0, with read-only repeater logins and a Read-only Password field in the web panel."
+    changes:
+      - type: changed
+        area: upstream
+        text: "Updated the firmware base to upstream MeshCore v1.19.0, including: a read-only password for repeaters (`set ro.password <password>`, `get ro.password`; set it blank to turn read-only logins off); guest and read-only logins are no longer saved to the access list and never push out saved entries, which also fixes a login from a new identity silently removing an admin when the client table was full; the admin, guest and read-only passwords must all differ, so `password` and `set guest.password` now refuse a value that matches another one; requests and text commands keep separate replay counters; CLI text that isn't valid UTF-8 is rejected and flagged in stats; the node ignores its own CLI replies if they are sent back to it as commands; GPS date and time are range-checked (including RAK12500 modules); and contact names received from the app are always terminated."
+      - type: added
+        area: web
+        text: "Added a `Read-only Password` field to the web panel's Repeater Settings, next to Guest Password. It sends `set ro.password`; saving it blank turns read-only logins off."
+      - type: changed
+        area: web
+        text: "`http://` requests now redirect to `https://` on the address the browser used, instead of always the Wi-Fi IP."
+    breaking_changes: []
+
   - track: observer-eastmesh-bridge-espnow
     version: "2026.5.1"
     tag: "observer-eastmesh-bridge-espnow-v2026.5.1"
@@ -828,6 +846,7 @@ releases:
         area: board
         text: "Adopted upstream's SH1106 display address fallback (0x3C/0x3D) so board revisions with the other SA0 strap setting still get a working display, while keeping the EastMesh T-Beam S3 Supreme bring-up order and headless fallback."
     breaking_changes: []
+
   - track: observer-eastmesh-bridge-espnow
     version: "2026.8.3"
     tag: "observer-eastmesh-bridge-espnow-v2026.8.3"
@@ -928,6 +947,24 @@ releases:
         text: "Added dedicated Observer, Observer MQTT Bridge and Room Server guides. Custom CLI is now a shorter CLI Reference that links to them, and now lists `bridge.type`, `bridge.source` and `bridge.delay`."
     breaking_changes: []
 
+  - track: observer-eastmesh-bridge-espnow
+    version: "2026.12.0"
+    tag: "observer-eastmesh-bridge-espnow-v2026.12.0"
+    date: "2026-12-04"
+    previous_version: "2026.11.2"
+    summary: "Updates to upstream MeshCore v1.19.0, with read-only repeater logins and a Read-only Password field in the web panel."
+    changes:
+      - type: changed
+        area: upstream
+        text: "Updated the firmware base to upstream MeshCore v1.19.0, including: a read-only password for repeaters (`set ro.password <password>`, `get ro.password`; set it blank to turn read-only logins off); guest and read-only logins are no longer saved to the access list and never push out saved entries, which also fixes a login from a new identity silently removing an admin when the client table was full; the admin, guest and read-only passwords must all differ, so `password` and `set guest.password` now refuse a value that matches another one; requests and text commands keep separate replay counters; CLI text that isn't valid UTF-8 is rejected and flagged in stats; the node ignores its own CLI replies if they are sent back to it as commands; GPS date and time are range-checked (including RAK12500 modules); and contact names received from the app are always terminated."
+      - type: added
+        area: web
+        text: "Added a `Read-only Password` field to the web panel's Repeater Settings, next to Guest Password. It sends `set ro.password`; saving it blank turns read-only logins off."
+      - type: changed
+        area: web
+        text: "`http://` requests now redirect to `https://` on the address the browser used, instead of always the Wi-Fi IP."
+    breaking_changes: []
+
   - track: observer-eastmesh-bridge-mqtt
     version: "2026.11.1"
     tag: "observer-eastmesh-bridge-mqtt-v2026.11.1"
@@ -977,6 +1014,33 @@ releases:
       - type: changed
         area: docs
         text: "Added dedicated Observer, Observer MQTT Bridge and Room Server guides. Custom CLI is now a shorter CLI Reference that links to them, and now lists `bridge.type`, `bridge.source` and `bridge.delay`."
+    breaking_changes: []
+
+  - track: observer-eastmesh-bridge-mqtt
+    version: "2026.12.0"
+    tag: "observer-eastmesh-bridge-mqtt-v2026.12.0"
+    date: "2026-12-04"
+    previous_version: "2026.11.2"
+    summary: "Updates to upstream MeshCore v1.19.0 with read-only repeater logins, and adds the DakeFPV 2.4G Nano Pro and generic ExpressLRS ESP32-C3/LR1121 receivers."
+    changes:
+      - type: added
+        area: board
+        text: "Added Observer MQTT bridge builds for the DakeFPV 2.4G 1W Nano Pro and generic unified ESP32-C3/LR1121 ExpressLRS receivers, ported from f3sty/MeshCore (`DakeFPV_2_4G_Nano_Pro_repeater_observer_mqtt_bridge`, `unified_esp32c3_lr1121_rx_repeater_observer_mqtt_bridge`). They run on 2.4 GHz and default to 2483 MHz / 406.25 kHz / SF11 / CR4/5. First install is the application-only `firmware.bin` through the ExpressLRS OTA updater; see Releases. (#93)"
+      - type: added
+        area: wifi
+        text: "These ExpressLRS builds open an open setup network, `EastMesh-Obs-XXXX` (the first four hex digits of the public key), while Wi-Fi isn't configured or has been down for a minute. Join it and open `https://192.168.4.1/` to set Wi-Fi and MQTT from the web panel, since the boards have no USB serial. `get wifi.ap` and `set wifi.ap on|off` show the setup AP state or stop it ever opening. (#93)"
+      - type: added
+        area: radio
+        text: "On the DakeFPV Nano Pro, TX power is set in board output dBm (14 to 30, default 20) and mapped to the LR1121 drive level using the ExpressLRS power table. It stays at the set level after `set radio` or `tempradio`."
+      - type: changed
+        area: upstream
+        text: "Updated the firmware base to upstream MeshCore v1.19.0, including: a read-only password for repeaters (`set ro.password <password>`, `get ro.password`; set it blank to turn read-only logins off); guest and read-only logins are no longer saved to the access list and never push out saved entries, which also fixes a login from a new identity silently removing an admin when the client table was full; the admin, guest and read-only passwords must all differ, so `password` and `set guest.password` now refuse a value that matches another one; requests and text commands keep separate replay counters; CLI text that isn't valid UTF-8 is rejected and flagged in stats; the node ignores its own CLI replies if they are sent back to it as commands; GPS date and time are range-checked (including RAK12500 modules); and contact names received from the app are always terminated."
+      - type: added
+        area: web
+        text: "Added a `Read-only Password` field to the web panel's Repeater Settings, next to Guest Password. It sends `set ro.password`; saving it blank turns read-only logins off."
+      - type: changed
+        area: web
+        text: "`http://` requests now redirect to `https://` on the address the browser used, instead of always the Wi-Fi IP."
     breaking_changes: []
 
   - track: room-server-eastmesh-bridge-mqtt
@@ -1079,4 +1143,16 @@ releases:
       - type: added
         area: ui
         text: "Room servers with a display show `AP: 192.168.4.1` in place of the IP address while the setup AP is open."
+    breaking_changes: []
+
+  - track: room-server-eastmesh-bridge-mqtt
+    version: "2026.12.0"
+    tag: "room-server-eastmesh-bridge-mqtt-v2026.12.0"
+    date: "2026-12-04"
+    previous_version: "2026.11.3"
+    summary: "Updates to upstream MeshCore v1.19.0, with login and replay-protection fixes."
+    changes:
+      - type: changed
+        area: upstream
+        text: "Updated the firmware base to upstream MeshCore v1.19.0, including: when the client table is full and every entry is an admin, a new login is refused instead of evicting an admin; the admin password must differ from the room (guest) password, so `password` and `set guest.password` now refuse a value that matches the other; requests and posts keep separate replay counters; text that isn't valid UTF-8 is rejected and flagged in stats; the room server ignores its own CLI replies if they are sent back to it as commands; GPS date and time are range-checked (including RAK12500 modules); and the `room.post` command is now documented upstream."
     breaking_changes: []
