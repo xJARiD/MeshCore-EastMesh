@@ -778,6 +778,14 @@ const char kWebPanelAppHtml[] PROGMEM = R"HTML(
               <button class="savebtn" data-prefix="set guest.password " data-input="guestPassword">Save</button>
             </div>
           </div>
+          <div class="field-card">
+            <label class="label" for="roPassword">Read-only Password</label>
+            <div class="inline-actions">
+              <input id="roPassword" type="password" placeholder="blank disables read-only logins" maxlength="15">
+	            <span class="placeholder-slot" aria-hidden="true"></span>
+              <button class="savebtn" data-prefix="set ro.password " data-input="roPassword">Save</button>
+            </div>
+          </div>
         </div>
         <div class="section-group">
           <h3>Radio Settings</h3>

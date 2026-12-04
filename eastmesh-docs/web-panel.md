@@ -198,6 +198,7 @@ This section includes:
 - Latitude
 - Longitude
 - Guest Password
+- Read-only Password
 - Private Key
 - Advert Interval
 - Flood Interval
@@ -211,6 +212,7 @@ Notes:
 - changing the private key requires a reboot to apply
 - the refresh buttons load the current value from the repeater
 - the save buttons send the matching CLI command immediately
+- `Read-only Password` (`set ro.password`) lets clients log in with read-only access; saving it blank disables read-only logins. The admin, guest and read-only passwords must all differ, and the repeater rejects a save that would duplicate one
 
 ## Radio Settings And Regions
 
