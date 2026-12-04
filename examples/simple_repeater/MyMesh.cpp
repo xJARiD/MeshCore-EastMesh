@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <helpers/sensors/LPPDataHelpers.h>
+#include <helpers/UTF8Helpers.h>
 
 #if defined(ESP32) && WITH_WEB_PANEL
   #include <WiFi.h>
@@ -440,6 +441,8 @@ uint8_t MyMesh::handleLoginReq(const mesh::Identity& sender, const uint8_t* secr
     uint8_t perms;
     if (strcmp((char *)data, _prefs.password) == 0) { // check for valid admin password
       perms = PERM_ACL_ADMIN;
+    } else if (_prefs.ro_password[0] && strcmp((char *)data, _prefs.ro_password) == 0) { // check read-only password
+      perms = PERM_ACL_READ_ONLY;
     } else if (strcmp((char *)data, _prefs.guest_password) == 0) { // check guest password
       perms = PERM_ACL_GUEST;
     } else {
@@ -449,7 +452,9 @@ uint8_t MyMesh::handleLoginReq(const mesh::Identity& sender, const uint8_t* secr
       return 0;
     }
 
-    client = acl.putClient(sender, 0);  // add to contacts (if not already known)
+    bool shared_pw = perms != PERM_ACL_ADMIN;
+    client = acl.putClient(sender, 0, shared_pw);  // add to contacts (if not already known)
+    if (client == NULL) return 0;
     if (sender_timestamp <= client->last_timestamp) {
       MESH_DEBUG_PRINTLN("Possible login replay attack!");
       return 0;  // FATAL: client table is full -OR- replay attack
@@ -457,15 +462,18 @@ uint8_t MyMesh::handleLoginReq(const mesh::Identity& sender, const uint8_t* secr
 
     MESH_DEBUG_PRINTLN("Login success!");
     client->last_timestamp = sender_timestamp;
-    client->last_activity = getRTCClock()->getCurrentTime();
-    client->permissions &= ~0x03;
-    client->permissions |= perms;
+    if (!shared_pw || client->permissions == 0 || client->shared_login) {  // shared passwords don't change saved entries
+      client->permissions &= ~PERM_ACL_ROLE_MASK;
+      client->permissions |= perms;
+      client->shared_login = shared_pw;
+    }
     memcpy(client->shared_secret, secret, PUB_KEY_SIZE);
 
-    if (perms != PERM_ACL_GUEST) {   // keep number of FS writes to a minimum
+    if (!shared_pw) {   // keep number of FS writes to a minimum
       dirty_contacts_expiry = futureMillis(LAZY_CONTACTS_WRITE_DELAY);
     }
   }
+  client->last_activity = getRTCClock()->getCurrentTime();
 
   if (is_flood) {
     client->out_path_len = OUT_PATH_UNKNOWN;  // need to rediscover out_path
@@ -1134,11 +1142,11 @@ void MyMesh::onPeerDataRecv(mesh::Packet *packet, uint8_t type, int sender_idx, 
     uint32_t timestamp;
     memcpy(&timestamp, data, 4);
 
-    if (timestamp > client->last_timestamp) { // prevent replay attacks
+    if (timestamp > client->last_req_timestamp) { // prevent replay attacks
       int reply_len = handleRequest(client, timestamp, &data[4], len - 4);
       if (reply_len == 0) return; // invalid command
 
-      client->last_timestamp = timestamp;
+      client->last_req_timestamp = timestamp;
       client->last_activity = getRTCClock()->getCurrentTime();
 
       if (packet->isRouteFlood()) {
@@ -1167,6 +1175,11 @@ void MyMesh::onPeerDataRecv(mesh::Packet *packet, uint8_t type, int sender_idx, 
 
     if (!(flags == TXT_TYPE_PLAIN || flags == TXT_TYPE_CLI_DATA || flags == TXT_TYPE_CLI_COMMAND)) {
       MESH_DEBUG_PRINTLN("onPeerDataRecv: unsupported text type received: flags=%02x", (uint32_t)flags);
+    } else if (!mesh::isValidUtf8TextAndPadding(&data[5], len - 5)) {
+      MESH_DEBUG_PRINTLN("onPeerDataRecv: invalid text payload! (id prefix: %02X:%02X)", client->id.pub_key[0], client->id.pub_key[1]);
+      _err_flags |= ERR_EVENT_DIAG1;   // report in next Get Stats
+    } else if (_reply_echo.matches(data, 5 + strnlen((const char *)&data[5], len - 5))) {
+      MESH_DEBUG_PRINTLN("onPeerDataRecv: text is our own CLI reply");
     } else if (sender_timestamp >= client->last_timestamp) { // prevent replay attacks
       bool is_retry = (sender_timestamp == client->last_timestamp);
       client->last_timestamp = sender_timestamp;
@@ -1209,6 +1222,7 @@ void MyMesh::onPeerDataRecv(mesh::Packet *packet, uint8_t type, int sender_idx, 
         }
         memcpy(temp, &timestamp, 4);        // mostly an extra blob to help make packet_hash unique
         temp[4] = (TXT_TYPE_CLI_DATA << 2); // NOTE: legacy was: TXT_TYPE_PLAIN
+        _reply_echo.note(temp, 5 + text_len);
 
         auto reply = createDatagram(PAYLOAD_TYPE_TXT_MSG, client->id, secret, temp, 5 + text_len);
         if (reply) {
@@ -1473,6 +1487,13 @@ void MyMesh::begin(FILESYSTEM *fs, ArchiveStorage* archive) {
   legacy_wifi_pwd = legacy_mqtt_prefs.legacy_wifi_pwd;
 #endif
   network.begin(_fs, legacy_wifi_powersave, legacy_wifi_ssid, legacy_wifi_pwd);
+#if defined(EASTMESH_SETUP_AP) && EASTMESH_SETUP_AP
+  {
+    char ap_ssid[24];
+    snprintf(ap_ssid, sizeof(ap_ssid), "EastMesh-Obs-%02X%02X", self_id.pub_key[0], self_id.pub_key[1]);
+    network.setSetupApSsid(ap_ssid);
+  }
+#endif
 #endif
 #if defined(ESP_PLATFORM) && WITH_WEB_PANEL
   board.setInhibitSleep(true);
@@ -2431,6 +2452,16 @@ void MyMesh::handleCommand(uint32_t sender_timestamp, char *command, char *reply
     network.formatWifiStatusReply(reply, 160);
   } else if (strcmp(command, "get wifi.ssid") == 0) {
     sprintf(reply, "> %s", network.getWifiSSID()[0] ? network.getWifiSSID() : "-");
+#if defined(EASTMESH_SETUP_AP) && EASTMESH_SETUP_AP
+  } else if (strcmp(command, "get wifi.ap") == 0) {
+    network.formatSetupApReply(reply, 160);
+  } else if (memcmp(command, "set wifi.ap ", 12) == 0) {
+    if (strcmp(&command[12], "on") == 0 || strcmp(&command[12], "off") == 0) {
+      strcpy(reply, network.setSetupApEnabled(command[13] == 'n') ? "OK" : "Err - save failed");
+    } else {
+      strcpy(reply, "Err - use on|off");
+    }
+#endif
   } else if (strcmp(command, "get wifi.powersaving") == 0) {
     sprintf(reply, "> %s", network.getWifiPowerSave());
   } else if (strcmp(command, "get ntp.server1") == 0) {
@@ -3140,13 +3171,17 @@ void MyMesh::loop() {
 
 #if defined(ESP_PLATFORM)
   bool network_required = false;
+  bool setup_ap_allowed = false;
 #if WITH_WEB_PANEL
   network_required = web.isWebEnabled();
+#if defined(EASTMESH_SETUP_AP) && EASTMESH_SETUP_AP
+  setup_ap_allowed = network_required;  // setup AP exists to reach the web panel
+#endif
 #endif
 #ifdef WITH_MQTT_UPLINK
   network_required = network_required || mqtt.isActive();
 #endif
-  network.loop(network_required);
+  network.loop(network_required, setup_ap_allowed);
 #if WITH_WEB_PANEL
   web.loop();
 #endif

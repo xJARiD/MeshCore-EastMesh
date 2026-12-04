@@ -47,7 +47,7 @@ private:
   // ESP-IDF 5 passes recv info (incl. the sender MAC) instead of the bare MAC.
   static void recv_cb(const esp_now_recv_info_t *info, const uint8_t *data, int len);
 #else
-  static void recv_cb(const uint8_t *mac, const uint8_t *data, int32_t len);
+  static void recv_cb(const uint8_t *mac, const uint8_t *data, int len);  // matches esp_now_recv_cb_t
 #endif
   static void send_cb(const uint8_t *mac, esp_now_send_status_t status);
 

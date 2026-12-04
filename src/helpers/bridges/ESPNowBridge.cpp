@@ -16,7 +16,7 @@ void ESPNowBridge::recv_cb(const esp_now_recv_info_t *info, const uint8_t *data,
   }
 }
 #else
-void ESPNowBridge::recv_cb(const uint8_t *mac, const uint8_t *data, int32_t len) {
+void ESPNowBridge::recv_cb(const uint8_t *mac, const uint8_t *data, int len) {  // int, not int32_t: int32_t is long on RISC-V (C3)
   if (_instance) {
     _instance->onDataRecv(mac, data, len);
   }

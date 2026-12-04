@@ -4,6 +4,19 @@ The `observer-eastmesh-bridge-mqtt` track (`*_repeater_observer_mqtt_bridge` bui
 
 These builds are full [observers](./observer.md), so everything on that page applies too. Every observer board has a `*_repeater_observer_mqtt_bridge` build. [Room servers](./room-server.md) can join the same bridge.
 
+## ExpressLRS First Flash (DakeFPV And Generic Unified)
+
+These boards have no USB serial, so their builds open a setup network for first-time configuration. First install is ExpressLRS OTA with **application-only** `firmware.bin` (not `-merged.bin`):
+
+1. Power the module.
+2. Hold the user button for 5 seconds if the updater AP is not already up. The RGB LED changes for OTA mode.
+3. Join **ExpressLRS RX** (password `expresslrs`) and open http://10.0.0.1/
+4. On the **Update** tab, select `firmware.bin` and click Update.
+5. ExpressLRS warns about a target mismatch and often reports that OTA flash failed. That is expected. The board then reboots as MeshCore.
+6. Join the open setup network **EastMesh-Obs-XXXX** (no Wi-Fi password) and open https://192.168.4.1/. Accept the certificate warning and log in with admin password `password`.
+
+See [ExpressLRS Receivers](./releases.md#expresslrs-receivers-dakefpv-and-generic-unified) for filenames and later MeshCore OTA.
+
 Every command is listed in the [CLI Reference](./custom-cli.md#mqtt-bridge-settings-for-observer-mqtt-bridge-builds).
 
 ## Before You Deploy

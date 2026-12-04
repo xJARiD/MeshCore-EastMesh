@@ -1,0 +1,10 @@
+# Shared 4 MiB layout for ESP32-C3 LR1121 receiver firmware.
+# Matches the ExpressLRS application-slot layout so MeshCore firmware.bin
+# can be loaded with the ExpressLRS web updater (OTA).
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x5000,
+otadata,  data, ota,     0xe000,   0x2000,
+app0,     app,  ota_0,   0x10000,  0x1E0000,
+app1,     app,  ota_1,   0x1F0000, 0x1E0000,
+spiffs,   data, spiffs,  0x3D0000, 0x20000,
+coredump, data, coredump,0x3F0000, 0x10000,

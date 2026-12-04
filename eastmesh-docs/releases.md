@@ -77,6 +77,33 @@ Practical rule:
 - `.bin` = incremental update
 - `-merged.bin` = erase and clean flash
 
+## ExpressLRS Receivers (DakeFPV And Generic Unified)
+
+Generic unified ExpressLRS ESP32-C3/LR1121 boards and the DakeFPV 2.4G 1W Nano Pro ship with ExpressLRS and usually have no USB socket. Every EastMesh build for these boards opens a setup network at https://192.168.4.1/ so you can configure it without serial: `EastMesh-Obs-XXXX` on observer builds, `EastMesh-Room-XXXX` on room server builds. First install matches the f3sty MeshCore path: load the EastMesh **application-only** `firmware.bin` through the ExpressLRS OTA updater.
+
+Pick the track you want, the same as any other board:
+
+- `<board>_repeater_observer-*.bin` (Observer)
+- `<board>_repeater_observer_espnow-*.bin` (Observer ESP-NOW)
+- `<board>_repeater_observer_mqtt_bridge-*.bin` (Observer MQTT bridge)
+- `<board>_room_server_mqtt_bridge-*.bin` (Room Server MQTT bridge)
+
+where `<board>` is `DakeFPV_2_4G_Nano_Pro` or `unified_esp32c3_lr1121_rx`.
+
+Do **not** flash `-merged.bin` for the first install. That image is a full flash from `0x0` and does not match the ExpressLRS updater.
+
+1. Power the module. The live first-flash network is **ExpressLRS RX** (password `expresslrs`).
+2. Hold the user button for 5 seconds if the updater AP is not already up. The RGB LED changes for OTA mode.
+3. Join **ExpressLRS RX** and open http://10.0.0.1/
+4. Open the **Update** tab, choose the matching `firmware.bin`, and click Update.
+5. ExpressLRS warns about a target mismatch and often reports that OTA flash failed. That is expected. The board then reboots as MeshCore.
+
+This edition defaults to MeshCore radio **2483 MHz / 406.25 kHz / SF11 / CR4/5**, which is already the f3sty DakeFPV default. EastMesh's shared firmware base would otherwise start at 869.618 / 62.5 / SF8, so the preset is set explicitly on these targets only.
+
+After MeshCore is running, these boards open an **open** setup network named `EastMesh-Obs-XXXX`, or `EastMesh-Room-XXXX` on room server builds (`XXXX` is the first four hex digits of the public key). There is no Wi-Fi password. Join it, open https://192.168.4.1/ (`http://192.168.4.1/` redirects), accept the certificate warning, and log in with admin password `password`. Set Wi-Fi and MQTT from the panel CLI. There is no USB serial on these modules.
+
+Later firmware updates use MeshCore Wi-Fi OTA: hold the user button (GPIO9) for five seconds **after startup**, or run `start ota` from the panel. Join `MeshCore-OTA` and open http://192.168.4.1/update. Holding GPIO9 during reset enters the bootloader instead.
+
 ## Flashing Flow
 
 1. Select firmware.

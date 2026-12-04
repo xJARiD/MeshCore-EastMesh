@@ -7,7 +7,7 @@ The `room-server-eastmesh-bridge-mqtt` track (`*_room_server_mqtt_bridge` builds
 - **An MQTT bridge** that can relay mesh packets like the [Observer MQTT Bridge](./observer-mqtt-bridge.md)
 - **Repeating**, with a choice of repeating everything, only bridged packets, or nothing
 
-There is a room server build for every board with a `*_repeater_observer_mqtt_bridge` build, for example `heltec_v4_room_server_mqtt_bridge`.
+There is a room server build for every observer board except the two logging boards (`Station_G2_logging` and `Station_G3_ESP32_logging`), for example `heltec_v4_room_server_mqtt_bridge`.
 
 Every command is listed in the [CLI Reference](./custom-cli.md#room-server-mqtt-bridge-commands).
 
@@ -127,6 +127,8 @@ While Wi-Fi isn't configured, or has been down for a minute, the room server ope
 - While a setup client is connected and Wi-Fi fails, the room server stops retrying so the setup AP stays on one channel. Saving Wi-Fi settings, or `wifi reconnect`, tries again.
 - The setup AP only opens while the web panel is on (`set web on`, the default).
 - `set wifi.ap off` stops it ever opening; `set wifi.ap on` allows it again. `get wifi.ap` shows its state.
+
+The setup AP is how you configure the ExpressLRS receivers (`DakeFPV_2_4G_Nano_Pro_room_server_mqtt_bridge`, `unified_esp32c3_lr1121_rx_room_server_mqtt_bridge`), which have no USB serial. Install `firmware.bin` through the ExpressLRS updater first; see [ExpressLRS Receivers](./releases.md#expresslrs-receivers-dakefpv-and-generic-unified).
 
 ## Web Panel
 

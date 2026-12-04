@@ -29,6 +29,9 @@ uv run pio run -e heltec_v4_repeater_observer
 uv run pio run -e heltec_v4_repeater_bridge_espnow
 uv run pio run -e heltec_v4_repeater_observer_espnow
 uv run pio run -e Xiao_S3_WIO_repeater_observer_mqtt_bridge
+uv run pio run -e DakeFPV_2_4G_Nano_Pro_repeater_observer_mqtt_bridge
+uv run pio run -e unified_esp32c3_lr1121_rx_repeater_observer_mqtt_bridge
+uv run pio run -e DakeFPV_2_4G_Nano_Pro_room_server_mqtt_bridge
 ```
 
 Flash a target:
@@ -82,6 +85,8 @@ Versioning rule:
 These are the full PlatformIO env names used for local source builds and release artifact naming.
 
 ```text
+DakeFPV_2_4G_Nano_Pro_repeater_observer
+Ebyte_EoRa-S3_Repeater_observer
 Generic_E22_sx1262_repeater_observer
 Generic_E22_sx1268_repeater_observer
 Heltec_E213_repeater_observer
@@ -106,6 +111,7 @@ LilyGo_TBeam_1W_repeater_observer
 LilyGo_TDeck_repeater_observer
 LilyGo_TETH_Elite_sx1262_repeater_observer
 LilyGo_Tlora_C6_repeater_observer
+LilyGo_TLora_V2_1_1_6_repeater_observer
 M5Stack_Unit_C6L_repeater_observer
 Meshadventurer_sx1262_repeater_observer
 Meshadventurer_sx1268_repeater_observer
@@ -115,9 +121,16 @@ nibble_screen_connect_repeater_observer
 RAK_3112_repeater_observer
 Station_G2_logging_repeater_observer
 Station_G2_repeater_observer
+Station_G3_ESP32_logging_repeater_observer
+Station_G3_ESP32_repeater_observer
 T_Beam_S3_Supreme_SX1262_repeater_observer
 Tbeam_SX1262_repeater_observer
 Tbeam_SX1276_repeater_observer
+ThinkNode_M2_Repeater_observer
+ThinkNode_M5_Repeater_observer
+ThinkNode_M7_repeater_observer
+unified_esp32c3_lr1121_rx_repeater_observer
+Waveshare_S3_LR1121_repeater_observer
 WHY2025_badge_repeater_observer
 Xiao_C6_repeater_observer
 Xiao_S3_LoRa2021F33-2G4_repeater_observer
