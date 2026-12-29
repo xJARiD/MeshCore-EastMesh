@@ -35,6 +35,11 @@
 #include <helpers/NetworkService.h>
 #include <helpers/web/WebService.h>
 
+#ifdef WITH_NRF52_WIRELESS_BRIDGE
+#include "helpers/bridges/NRF52RadioBridge.h"
+#define WITH_BRIDGE
+#endif
+
 #include <helpers/AdvertDataHelpers.h>
 #include <helpers/ArchiveStorage.h>
 #include <helpers/ArduinoHelpers.h>
@@ -132,8 +137,7 @@ struct NeighbourInfo {
 class MyMesh : public mesh::Mesh, public CommonCLICallbacks, public WebPanelCommandRunner {
   FILESYSTEM* _fs;
   ArchiveStorage* _archive;
-  uint32_t last_millis;
-  uint64_t uptime_millis;
+  MonotonicMillis uptime;
   unsigned long next_archive_neighbours_flush_ms;
   unsigned long next_archive_recover_ms;
   unsigned long next_battery_sample_ms;
@@ -179,6 +183,8 @@ class MyMesh : public mesh::Mesh, public CommonCLICallbacks, public WebPanelComm
   ESPNowBridge bridge;
 #elif defined(WITH_MQTT_BRIDGE)
   MQTTBridge bridge;
+#elif defined(WITH_NRF52_WIRELESS_BRIDGE)
+  NRF52RadioBridge bridge;
 #endif
 #ifdef WITH_MQTT_UPLINK
   MQTTUplink mqtt;
@@ -214,9 +220,9 @@ class MyMesh : public mesh::Mesh, public CommonCLICallbacks, public WebPanelComm
   bool appendJsonSensors(char* reply, size_t reply_size, size_t& offset, const WebSensorSnapshot& snapshot) const;
   uint16_t getBatteryMilliVolts(bool force_refresh = false);
   uint8_t handleLoginReq(const mesh::Identity& sender, const uint8_t* secret, uint32_t sender_timestamp, const uint8_t* data, bool is_flood);
-  uint8_t handleAnonRegionsReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data);
-  uint8_t handleAnonOwnerReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data);
-  uint8_t handleAnonClockReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data);
+  uint8_t handleAnonRegionsReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data, size_t data_len);
+  uint8_t handleAnonOwnerReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data, size_t data_len);
+  uint8_t handleAnonClockReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data, size_t data_len);
   int handleRequest(ClientInfo* sender, uint32_t sender_timestamp, uint8_t* payload, size_t payload_len);
   int handleRequest(ClientInfo *sender, uint32_t sender_timestamp, uint8_t req_type, uint8_t *payload, size_t payload_len);
   mesh::Packet* createSelfAdvert();

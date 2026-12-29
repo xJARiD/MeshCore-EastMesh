@@ -10,7 +10,7 @@
 #include <helpers/CommonGpsPrefs.h>
 #include <helpers/DynamicConfigSerializer.h>
 
-#if defined(WITH_RS232_BRIDGE) || defined(WITH_ESPNOW_BRIDGE) || defined(WITH_MQTT_BRIDGE)
+#if defined(WITH_RS232_BRIDGE) || defined(WITH_ESPNOW_BRIDGE) || defined(WITH_MQTT_BRIDGE) || defined(WITH_NRF52_WIRELESS_BRIDGE)
 #define WITH_BRIDGE
 #endif
 
@@ -58,6 +58,7 @@ public:
   uint32_t bridge_baud = 0;   // 9600, 19200, 38400, 57600, 115200 (default 115200)
   uint8_t bridge_channel = 0; // 1-14 (ESP-NOW only)
   char bridge_secret[16]; // for XOR encryption of bridge packets (ESP-NOW / MQTT)
+  int8_t bridge_tx_power = 0; // dBm (nRF52 2.4GHz bridge only)
   // Power setting
   uint8_t powersaving_enabled = 0; // boolean
   // Gps settings
@@ -166,6 +167,7 @@ private:
       def("peer_pwd", _parent->bridge_peer_password, sizeof(_parent->bridge_peer_password));
       def("room_topic", _parent->bridge_room_topic, sizeof(_parent->bridge_room_topic));
       def("gateway", _parent->bridge_gateway); // boolean (MQTT bridge only)
+      def("txpwr", _parent->bridge_tx_power); // dBm (nRF52 2.4GHz bridge only)
     }
   public:
     BridgePrefs(NodePrefs* parent) : _parent(parent) { }
