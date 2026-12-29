@@ -491,11 +491,14 @@ uint8_t MyMesh::handleLoginReq(const mesh::Identity& sender, const uint8_t* secr
   return 13;  // reply length
 }
 
-uint8_t MyMesh::handleAnonRegionsReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data) {
+uint8_t MyMesh::handleAnonRegionsReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data, size_t data_len) {
   if (anon_limiter.allow(rtc_clock.getCurrentTime())) {
     // request data has: {reply-path-len}{reply-path}
+    if (data_len < 1) return 0;
     reply_path_len = *data++;
     if (!mesh::Packet::isValidPathLen(reply_path_len)) return 0;  // reject - bad encoding
+    // reject if the declared path overruns the received payload
+    if (1 + (size_t)(reply_path_len & 63) * ((reply_path_len >> 6) + 1) > data_len) return 0;
 
     mesh::Packet::writePath(reply_path, data, reply_path_len);
     // data += (uint8_t)reply_path_len * reply_path_hash_size;
@@ -509,11 +512,14 @@ uint8_t MyMesh::handleAnonRegionsReq(const mesh::Identity& sender, uint32_t send
   return 0;
 }
 
-uint8_t MyMesh::handleAnonOwnerReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data) {
+uint8_t MyMesh::handleAnonOwnerReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data, size_t data_len) {
   if (anon_limiter.allow(rtc_clock.getCurrentTime())) {
     // request data has: {reply-path-len}{reply-path}
+    if (data_len < 1) return 0;
     reply_path_len = *data++;
     if (!mesh::Packet::isValidPathLen(reply_path_len)) return 0;  // reject - bad encoding
+    // reject if the declared path overruns the received payload
+    if (1 + (size_t)(reply_path_len & 63) * ((reply_path_len >> 6) + 1) > data_len) return 0;
 
     mesh::Packet::writePath(reply_path, data, reply_path_len);
     // data += (uint8_t)reply_path_len * reply_path_hash_size;
@@ -528,11 +534,14 @@ uint8_t MyMesh::handleAnonOwnerReq(const mesh::Identity& sender, uint32_t sender
   return 0;
 }
 
-uint8_t MyMesh::handleAnonClockReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data) {
+uint8_t MyMesh::handleAnonClockReq(const mesh::Identity& sender, uint32_t sender_timestamp, const uint8_t* data, size_t data_len) {
   if (anon_limiter.allow(rtc_clock.getCurrentTime())) {
     // request data has: {reply-path-len}{reply-path}
+    if (data_len < 1) return 0;
     reply_path_len = *data++;
     if (!mesh::Packet::isValidPathLen(reply_path_len)) return 0;  // reject - bad encoding
+    // reject if the declared path overruns the received payload
+    if (1 + (size_t)(reply_path_len & 63) * ((reply_path_len >> 6) + 1) > data_len) return 0;
 
     mesh::Packet::writePath(reply_path, data, reply_path_len);
     // data += (uint8_t)reply_path_len * reply_path_hash_size;
@@ -547,6 +556,8 @@ uint8_t MyMesh::handleAnonClockReq(const mesh::Identity& sender, uint32_t sender
     reply_data[8] |= 0x03;  // is bridge, type ESP-NOW
 #elif WITH_MQTT_BRIDGE
     reply_data[8] |= 0x04;  // is bridge, type MQTT
+#elif WITH_NRF52_WIRELESS_BRIDGE
+    reply_data[8] |= 0x05;  // is bridge, type nRF52 2.4GHz
 #endif
     if (_prefs.disable_fwd) {   // is this repeater currently disabled
       reply_data[8] |= 0x80;  // is disabled
@@ -632,12 +643,18 @@ int MyMesh::handleRequest(ClientInfo *sender, uint32_t sender_timestamp, uint8_t
     stats.n_packets_recv = radio_driver.getPacketsRecv();
     stats.n_packets_sent = radio_driver.getPacketsSent();
     stats.total_air_time_secs = getTotalAirTime() / 1000;
-    stats.total_up_time_secs = uptime_millis / 1000;
+    stats.total_up_time_secs = uptime.getMillis() / 1000;
     stats.n_sent_flood = getNumSentFlood();
     stats.n_sent_direct = getNumSentDirect();
     stats.n_recv_flood = getNumRecvFlood();
     stats.n_recv_direct = getNumRecvDirect();
     stats.err_events = _err_flags;
+#ifdef NRF52_PLATFORM
+    // add error flag for watchdog reset on nrf52 boards
+    if(board.getResetReason() & POWER_RESETREAS_DOG_Msk){
+      stats.err_events |= ERR_EVENT_WATCHDOG_RESET;
+    }
+#endif
     stats.last_snr = (int16_t)(radio_driver.getLastSNR() * 4);
     stats.n_direct_dups = std::min<uint32_t>(((SimpleMeshTables *)getTables())->getNumDirectDups(), 0xFFFF);
     stats.n_flood_dups = std::min<uint32_t>(((SimpleMeshTables *)getTables())->getNumFloodDups(), 0xFFFF);
@@ -791,7 +808,6 @@ int MyMesh::handleRequest(ClientInfo *from, uint32_t sender_timestamp, uint8_t r
   uint8_t perms = from->isAdmin() ? 0xFF : from->permissions;
 
   if (req_type == REQ_TYPE_SUBSCRIBE && payload_len >= 8 && (perms & PERM_ACL_ROLE_MASK) >= PERM_ACL_READ_ONLY) {
-    memcpy(&from->extra.sensor.push_tag, &payload[0], 4);
     uint16_t timeout_secs;
     memcpy(&timeout_secs, &payload[4], 2);
     uint8_t  reserved = payload[6];
@@ -805,6 +821,7 @@ int MyMesh::handleRequest(ClientInfo *from, uint32_t sender_timestamp, uint8_t r
     uint8_t reply_len;
     if (r && min_deltas_len >= 3 && min_deltas_len <= sizeof(from->extra.sensor.min_deltas)) {
       if (timeout_secs > TELEM_SUBSCRIBE_MAX_SECS) timeout_secs = TELEM_SUBSCRIBE_MAX_SECS;  // impose max
+      memcpy(&from->extra.sensor.push_tag, &payload[0], 4);
       from->extra.sensor.scope_region_id = r->id;
       from->extra.sensor.expiry_timestamp = getRTCClock()->getCurrentTime() + timeout_secs;
       from->extra.sensor.min_deltas_len = min_deltas_len;
@@ -1050,12 +1067,12 @@ void MyMesh::onAnonDataRecv(mesh::Packet *packet, const uint8_t *secret, const m
     reply_path_len = 0xFF;
     if (data[4] == 0 || data[4] >= ' ') {   // is password, ie. a login request
       reply_len = handleLoginReq(sender, secret, timestamp, &data[4], packet->isRouteFlood());
-    } else if (data[4] == ANON_REQ_TYPE_REGIONS && packet->isRouteDirect()) {
-      reply_len = handleAnonRegionsReq(sender, timestamp, &data[5]);
-    } else if (data[4] == ANON_REQ_TYPE_OWNER && packet->isRouteDirect()) {
-      reply_len = handleAnonOwnerReq(sender, timestamp, &data[5]);
-    } else if (data[4] == ANON_REQ_TYPE_BASIC && packet->isRouteDirect()) {
-      reply_len = handleAnonClockReq(sender, timestamp, &data[5]);
+    } else if (data[4] == ANON_REQ_TYPE_REGIONS && packet->isRouteDirect() && len > 5) {
+      reply_len = handleAnonRegionsReq(sender, timestamp, &data[5], len - 5);
+    } else if (data[4] == ANON_REQ_TYPE_OWNER && packet->isRouteDirect() && len > 5) {
+      reply_len = handleAnonOwnerReq(sender, timestamp, &data[5], len - 5);
+    } else if (data[4] == ANON_REQ_TYPE_BASIC && packet->isRouteDirect() && len > 5) {
+      reply_len = handleAnonClockReq(sender, timestamp, &data[5], len - 5);
     } else {
       reply_len = 0;  // unknown/invalid request type
     }
@@ -1346,7 +1363,7 @@ MyMesh::MyMesh(mesh::MainBoard &board, mesh::Radio &radio, mesh::MillisecondCloc
 #if defined(WITH_RS232_BRIDGE)
       , bridge(&_prefs, WITH_RS232_BRIDGE, _mgr, &rtc)
 #endif
-#if defined(WITH_ESPNOW_BRIDGE)
+#if defined(WITH_ESPNOW_BRIDGE) || defined(WITH_NRF52_WIRELESS_BRIDGE)
       , bridge(&_prefs, _mgr, &rtc)
 #endif
 #if defined(WITH_MQTT_BRIDGE)
@@ -1356,9 +1373,7 @@ MyMesh::MyMesh(mesh::MainBoard &board, mesh::Radio &radio, mesh::MillisecondCloc
       , mqtt(rtc, self_id)
 #endif
 {
-  last_millis = 0;
   _archive = nullptr;
-  uptime_millis = 0;
   next_archive_neighbours_flush_ms = 0;
   next_archive_recover_ms = 0;
   next_battery_sample_ms = 0;
@@ -1409,6 +1424,7 @@ MyMesh::MyMesh(mesh::MainBoard &board, mesh::Radio &radio, mesh::MillisecondCloc
   _prefs.bridge_pkt_src = 0;    // logTx
   _prefs.bridge_baud = 115200;  // baud rate
   _prefs.bridge_channel = 1;    // channel 1
+  _prefs.bridge_tx_power = 4;   // dBm (nRF52 2.4GHz bridge only)
 
   StrHelper::strncpy(_prefs.bridge_secret, "LVSITANOS", sizeof(_prefs.bridge_secret));
 #if defined(WITH_MQTT_BRIDGE)
@@ -1442,7 +1458,7 @@ void MyMesh::begin(FILESYSTEM *fs, ArchiveStorage* archive) {
   mesh::Mesh::begin();
   _fs = fs;
   _archive = archive;
-  last_millis = millis();
+  uptime.reset();
   // load persisted prefs
   _cli.loadPrefs(_fs);
   acl.load(_fs, self_id);
@@ -2014,7 +2030,7 @@ void MyMesh::maybeFlushArchiveNeighbours(unsigned long now_ms) {
 }
 
 void MyMesh::recordStatsEvent(uint8_t type, int16_t value) {
-  _stats_history.recordEvent(type, getRTCClock()->getCurrentTime(), static_cast<uint32_t>(uptime_millis / 1000), value);
+  _stats_history.recordEvent(type, getRTCClock()->getCurrentTime(), static_cast<uint32_t>(uptime.getMillis() / 1000), value);
 }
 
 void MyMesh::updateStatsHistory(unsigned long now_ms) {
@@ -2048,7 +2064,7 @@ void MyMesh::updateStatsHistory(unsigned long now_ms) {
 #if defined(ESP32)
   const uint32_t free_heap = ESP.getFreeHeap();
   const uint32_t max_alloc_heap = ESP.getMaxAllocHeap();
-  const uint32_t uptime_secs = static_cast<uint32_t>(uptime_millis / 1000);
+  const uint32_t uptime_secs = static_cast<uint32_t>(uptime.getMillis() / 1000);
   bool low_memory = _stats_state.low_memory;
   if (!_stats_state.initialized) {
     low_memory = free_heap <= kLowMemoryEnterBytes;
@@ -2126,7 +2142,7 @@ void MyMesh::updateStatsHistory(unsigned long now_ms) {
       _web_sensor_snapshot_valid = true;
       HistorySample sample{};
       sample.epoch_secs = getRTCClock()->getCurrentTime();
-      sample.uptime_secs = static_cast<uint32_t>(uptime_millis / 1000);
+      sample.uptime_secs = static_cast<uint32_t>(uptime.getMillis() / 1000);
       sample.packets_sent = radio_driver.getPacketsSent();
       sample.packets_recv = radio_driver.getPacketsRecv();
       sample.battery_mv = battery_mv;
@@ -2244,7 +2260,7 @@ bool MyMesh::appendJsonEvents(char* reply, size_t reply_size, size_t& offset) co
   offset += snprintf(&reply[offset], reply_size - offset, "\"events\":[");
   const size_t max_events = min<size_t>(_stats_history.getEventCount(), 6);
   const uint32_t now_epoch_secs = getRTCClock()->getCurrentTime();
-  const uint32_t now_uptime_secs = static_cast<uint32_t>(uptime_millis / 1000);
+  const uint32_t now_uptime_secs = static_cast<uint32_t>(uptime.getMillis() / 1000);
   for (size_t i = 0; i < max_events; ++i) {
     HistoryEvent event{};
     if (!_stats_history.getRecentEvent(i, event)) {
@@ -2910,7 +2926,7 @@ bool MyMesh::formatWebStatsSummaryJson(char* reply, size_t reply_size) {
                      battery_display_pct,
                      battery_min_mv,
                      battery_max_mv,
-                     static_cast<unsigned long>(uptime_millis / 1000),
+                     static_cast<unsigned long>(uptime.getMillis() / 1000),
                      _err_flags,
                      static_cast<unsigned>(_mgr->getOutboundTotal()),
                      board.isExternalPowered() ? "true" : "false",
@@ -2991,7 +3007,7 @@ bool MyMesh::formatWebStatsSeriesJson(const char* series, char* reply, size_t re
       reply,
       reply_size,
       getRTCClock()->getCurrentTime(),
-      static_cast<uint32_t>(uptime_millis / 1000));
+      static_cast<uint32_t>(uptime.getMillis() / 1000));
 #else
   (void)series;
   if (reply != nullptr && reply_size > 0) {
@@ -3089,8 +3105,7 @@ void MyMesh::loop() {
 #endif
 
   const uint32_t now = millis();
-  uptime_millis += now - last_millis;
-  last_millis = now;
+  uptime.update();
 
   mesh::Mesh::loop();
 
@@ -3189,7 +3204,7 @@ void MyMesh::loop() {
 #ifdef WITH_MQTT_UPLINK
   MQTTStatusSnapshot mqtt_status{};
   mqtt_status.battery_mv = static_cast<int>(getBatteryMilliVolts());
-  mqtt_status.uptime_secs = static_cast<uint32_t>(uptime_millis / 1000);
+  mqtt_status.uptime_secs = static_cast<uint32_t>(uptime.getMillis() / 1000);
   mqtt_status.error_flags = _err_flags;
   mqtt_status.queue_len = static_cast<uint16_t>(_mgr->getOutboundTotal());
   mqtt_status.noise_floor = static_cast<int>(_radio->getNoiseFloor());
