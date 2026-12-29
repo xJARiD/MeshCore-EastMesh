@@ -578,6 +578,24 @@ releases:
         text: "`http://` requests now redirect to `https://` on the address the browser used, instead of always the Wi-Fi IP."
     breaking_changes: []
 
+  - track: observer-eastmesh
+    version: "2026.12.1"
+    tag: "observer-eastmesh-v2026.12.1"
+    date: "2026-12-29"
+    previous_version: "2026.12.0"
+    summary: "Fixes EastMesh MQTT connections after the broker's certificate change, and brings in the latest upstream MeshCore fixes on v1.19.0, including Unit C6L, RAK3112 and TLora V2.1-1.6 board fixes."
+    changes:
+      - type: fixed
+        area: mqtt
+        text: "Fixed `mqtt.eastmesh-au` connections failing certificate checks after the EastMesh broker's certificate moved to a new Google issuer (WE6) in December 2026. Observers now trust the Google root certificate (GTS Root R4), so later changes of issuer under that root won't need new firmware. (#95)"
+      - type: changed
+        area: upstream
+        text: "Merged the latest upstream MeshCore `dev` changes on top of v1.19.0 (the base version stays v1.19.0), including: fixes for malformed packets that could make a node read past the end of its buffers; a refused telemetry subscription no longer disturbs the existing one; a 1-byte-hash flood that reached 64 hops no longer restarts as a new flood; the transmit budget refills at the configured duty cycle (it could refill up to about 40% too slowly); the SX1262 receiver lockup fix now applies to all SX1262 boards; the radio starts receiving again after `tempradio` or another live radio change, where it could stay deaf until the next transmit; ESP32 temperatures below 0 °C are reported correctly; `setperm` with an empty key no longer deletes the first access list entry; INA226, INA260 and INA3221 power sensors are no longer mistaken for an INA219, nor a BME280 or BMP280 for a BME680; the GPS guard rejects impossible coordinates; and INA228 power sensors and VEML7700 light sensors are supported."
+      - type: fixed
+        area: board
+        text: "Board fixes from upstream: M5Stack Unit C6L now uses the correct I2C pins, TCXO voltage and antenna switch control, so its radio works; RAK3112 powers its antenna switch and reads battery voltage correctly; and LilyGo TLora V2.1-1.6 no longer reads its unconnected user button as a long press and powers off about 5 seconds after boot."
+    breaking_changes: []
+
   - track: observer-eastmesh-bridge-espnow
     version: "2026.5.1"
     tag: "observer-eastmesh-bridge-espnow-v2026.5.1"
@@ -971,6 +989,24 @@ releases:
         text: "`http://` requests now redirect to `https://` on the address the browser used, instead of always the Wi-Fi IP."
     breaking_changes: []
 
+  - track: observer-eastmesh-bridge-espnow
+    version: "2026.12.1"
+    tag: "observer-eastmesh-bridge-espnow-v2026.12.1"
+    date: "2026-12-29"
+    previous_version: "2026.12.0"
+    summary: "Fixes EastMesh MQTT connections after the broker's certificate change, and brings in the latest upstream MeshCore fixes on v1.19.0, including Unit C6L, RAK3112 and TLora V2.1-1.6 board fixes."
+    changes:
+      - type: fixed
+        area: mqtt
+        text: "Fixed `mqtt.eastmesh-au` connections failing certificate checks after the EastMesh broker's certificate moved to a new Google issuer (WE6) in December 2026. Observers now trust the Google root certificate (GTS Root R4), so later changes of issuer under that root won't need new firmware. (#95)"
+      - type: changed
+        area: upstream
+        text: "Merged the latest upstream MeshCore `dev` changes on top of v1.19.0 (the base version stays v1.19.0), including: fixes for malformed packets that could make a node read past the end of its buffers; a refused telemetry subscription no longer disturbs the existing one; a 1-byte-hash flood that reached 64 hops no longer restarts as a new flood; the transmit budget refills at the configured duty cycle (it could refill up to about 40% too slowly); the SX1262 receiver lockup fix now applies to all SX1262 boards; the radio starts receiving again after `tempradio` or another live radio change, where it could stay deaf until the next transmit; ESP32 temperatures below 0 °C are reported correctly; `setperm` with an empty key no longer deletes the first access list entry; INA226, INA260 and INA3221 power sensors are no longer mistaken for an INA219, nor a BME280 or BMP280 for a BME680; the GPS guard rejects impossible coordinates; and INA228 power sensors and VEML7700 light sensors are supported."
+      - type: fixed
+        area: board
+        text: "Board fixes from upstream: M5Stack Unit C6L now uses the correct I2C pins, TCXO voltage and antenna switch control, so its radio works; RAK3112 powers its antenna switch and reads battery voltage correctly; and LilyGo TLora V2.1-1.6 no longer reads its unconnected user button as a long press and powers off about 5 seconds after boot."
+    breaking_changes: []
+
   - track: observer-eastmesh-bridge-mqtt
     version: "2026.11.1"
     tag: "observer-eastmesh-bridge-mqtt-v2026.11.1"
@@ -1050,6 +1086,24 @@ releases:
       - type: changed
         area: web
         text: "`http://` requests now redirect to `https://` on the address the browser used, instead of always the Wi-Fi IP."
+    breaking_changes: []
+
+  - track: observer-eastmesh-bridge-mqtt
+    version: "2026.12.1"
+    tag: "observer-eastmesh-bridge-mqtt-v2026.12.1"
+    date: "2026-12-29"
+    previous_version: "2026.12.0"
+    summary: "Fixes EastMesh MQTT connections after the broker's certificate change, and brings in the latest upstream MeshCore fixes on v1.19.0, including Unit C6L, RAK3112 and TLora V2.1-1.6 board fixes."
+    changes:
+      - type: fixed
+        area: mqtt
+        text: "Fixed `mqtt.eastmesh-au` connections failing certificate checks after the EastMesh broker's certificate moved to a new Google issuer (WE6) in December 2026. Observers now trust the Google root certificate (GTS Root R4), so later changes of issuer under that root won't need new firmware. (#95)"
+      - type: changed
+        area: upstream
+        text: "Merged the latest upstream MeshCore `dev` changes on top of v1.19.0 (the base version stays v1.19.0), including: fixes for malformed packets that could make a node read past the end of its buffers; a refused telemetry subscription no longer disturbs the existing one; a 1-byte-hash flood that reached 64 hops no longer restarts as a new flood; the transmit budget refills at the configured duty cycle (it could refill up to about 40% too slowly); the SX1262 receiver lockup fix now applies to all SX1262 boards; the radio starts receiving again after `tempradio` or another live radio change, where it could stay deaf until the next transmit; ESP32 temperatures below 0 °C are reported correctly; `setperm` with an empty key no longer deletes the first access list entry; INA226, INA260 and INA3221 power sensors are no longer mistaken for an INA219, nor a BME280 or BMP280 for a BME680; the GPS guard rejects impossible coordinates; and INA228 power sensors and VEML7700 light sensors are supported."
+      - type: fixed
+        area: board
+        text: "Board fixes from upstream: M5Stack Unit C6L now uses the correct I2C pins, TCXO voltage and antenna switch control, so its radio works; RAK3112 powers its antenna switch and reads battery voltage correctly; and LilyGo TLora V2.1-1.6 no longer reads its unconnected user button as a long press and powers off about 5 seconds after boot."
     breaking_changes: []
 
   - track: room-server-eastmesh-bridge-mqtt
@@ -1167,4 +1221,19 @@ releases:
       - type: changed
         area: upstream
         text: "Updated the firmware base to upstream MeshCore v1.19.0, including: when the client table is full and every entry is an admin, a new login is refused instead of evicting an admin; the admin password must differ from the room (guest) password, so `password` and `set guest.password` now refuse a value that matches the other; requests and posts keep separate replay counters; text that isn't valid UTF-8 is rejected and flagged in stats; the room server ignores its own CLI replies if they are sent back to it as commands; GPS date and time are range-checked (including RAK12500 modules); and the `room.post` command is now documented upstream."
+    breaking_changes: []
+
+  - track: room-server-eastmesh-bridge-mqtt
+    version: "2026.12.1"
+    tag: "room-server-eastmesh-bridge-mqtt-v2026.12.1"
+    date: "2026-12-29"
+    previous_version: "2026.12.0"
+    summary: "Latest upstream MeshCore fixes on v1.19.0, including radio receive and duty-cycle fixes, and Unit C6L, RAK3112 and TLora V2.1-1.6 board fixes."
+    changes:
+      - type: changed
+        area: upstream
+        text: "Merged the latest upstream MeshCore `dev` changes on top of v1.19.0 (the base version stays v1.19.0), including: fixes for malformed packets that could make a node read past the end of its buffers; a 1-byte-hash flood that reached 64 hops no longer restarts as a new flood; the transmit budget refills at the configured duty cycle (it could refill up to about 40% too slowly); the SX1262 receiver lockup fix now applies to all SX1262 boards; the radio starts receiving again after `tempradio` or another live radio change, where it could stay deaf until the next transmit; ESP32 temperatures below 0 °C are reported correctly; `setperm` with an empty key no longer deletes the first access list entry; INA226, INA260 and INA3221 power sensors are no longer mistaken for an INA219, nor a BME280 or BMP280 for a BME680; the GPS guard rejects impossible coordinates; and INA228 power sensors and VEML7700 light sensors are supported."
+      - type: fixed
+        area: board
+        text: "Board fixes from upstream: M5Stack Unit C6L now uses the correct I2C pins, TCXO voltage and antenna switch control, so its radio works; RAK3112 powers its antenna switch and reads battery voltage correctly; and LilyGo TLora V2.1-1.6 no longer reads its unconnected user button as a long press and powers off about 5 seconds after boot."
     breaking_changes: []
